@@ -19,8 +19,10 @@ const files = forCourse(c.slug)
   {files.length > 0 && <div class="batch-bar" aria-label="批量下载操作">
     <label class="batch-check"><input type="checkbox" id="select-all"/> 全选本课（{files.length} 份）</label>
     <button type="button" class="primary" id="batch-download" disabled>一键下载所选（0）</button>
+    <button type="button" id="batch-folder" disabled hidden>保存到本地文件夹</button>
+    <button type="button" id="batch-cmd" disabled>复制终端下载命令</button>
     <button type="button" class="link" id="batch-clear" hidden>清空选择</button>
-    <span id="batch-status" class="muted" aria-live="polite"></span>
+    <span id="batch-status" class="muted" aria-live="polite" data-course={c.name}></span>
   </div>}
   {types.map(type => {
     const rows = files.filter(m => m.type === type)
@@ -29,7 +31,7 @@ const files = forCourse(c.slug)
       <table>
         <thead><tr>{['资料名称','年份','格式','大小','更新时间','预览','下载'].map(h => <th scope="col">{h}</th>)}</tr></thead>
         <tbody>{rows.map(m => <tr>
-          <td><span class="file-pick"><input type="checkbox" class="pick-item" data-download={downloadUrl(m.downloadPath)} data-name={m.publicFilename ?? m.title} aria-label={`选择 ${m.title}`}/><a href={materialUrl(m.id)}>{m.title}</a></span></td>
+          <td><span class="file-pick"><input type="checkbox" class="pick-item" data-download={downloadUrl(m.downloadPath)} data-raw={url(m.downloadPath)} data-name={m.publicFilename ?? `${m.title}.${m.format}`} aria-label={`选择 ${m.title}`}/><a href={materialUrl(m.id)}>{m.title}</a></span></td>
           <td>{m.examYear ?? '—'}</td><td>{m.format.toUpperCase()}</td><td>{size(m.sizeBytes)}</td>
           <td><span class="mobile">更新于 </span>{m.updatedAt}</td>
           <td>{canPreview(m) ? <a href={url(m.downloadPath)} target="_blank" rel="noopener">预览</a> : <span class="desktop">—</span>}</td>
@@ -43,9 +45,27 @@ const files = forCourse(c.slug)
     const boxes = [...document.querySelectorAll<HTMLInputElement>('.pick-item')]
     const allBox = document.getElementById('select-all') as HTMLInputElement | null
     const dlBtn = document.getElementById('batch-download') as HTMLButtonElement | null
+    const folderBtn = document.getElementById('batch-folder') as HTMLButtonElement | null
+    const cmdBtn = document.getElementById('batch-cmd') as HTMLButtonElement | null
     const clearBtn = document.getElementById('batch-clear') as HTMLButtonElement | null
     const status = document.getElementById('batch-status')
+    const courseName = status?.dataset.course || 'NJUPT-Final'
+    const hasDirPicker = 'showDirectoryPicker' in window
+    if (folderBtn && hasDirPicker) folderBtn.hidden = false
     let downloading = false
+
+    function safeName(raw: string, used: Set<string>) {
+      const clean = raw.replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').trim() || 'material'
+      if (!used.has(clean)) { used.add(clean); return clean }
+      const dot = clean.lastIndexOf('.')
+      const stem = dot > 0 ? clean.slice(0, dot) : clean
+      const ext = dot > 0 ? clean.slice(dot) : ''
+      let n = 2
+      while (used.has(`${stem}_${n}${ext}`)) n++
+      const next = `${stem}_${n}${ext}`
+      used.add(next)
+      return next
+    }
 
     function sync() {
       const checked = boxes.filter(b => b.checked)
@@ -57,6 +77,8 @@ const files = forCourse(c.slug)
         dlBtn.textContent = `一键下载所选（${checked.length}）`
         dlBtn.disabled = downloading || checked.length === 0
       }
+      if (folderBtn) folderBtn.disabled = downloading || checked.length === 0
+      if (cmdBtn) cmdBtn.disabled = downloading || checked.length === 0
       if (clearBtn) clearBtn.hidden = checked.length === 0 || downloading
     }
 
@@ -89,6 +111,65 @@ const files = forCourse(c.slug)
       downloading = false
       if (status) status.textContent = `已触发 ${checked.length} 份资料直接下载。`
       sync()
+    })
+    folderBtn?.addEventListener('click', async () => {
+      const checked = boxes.filter(b => b.checked)
+      if (!checked.length || downloading || !hasDirPicker) return
+      let dir: any
+      try {
+        dir = await (window as any).showDirectoryPicker({ mode: 'readwrite' })
+      } catch {
+        return
+      }
+      downloading = true
+      sync()
+      const used = new Set<string>()
+      let ok = 0
+      for (let i = 0; i < checked.length; i++) {
+        const href = checked[i].dataset.raw || checked[i].dataset.download
+        const name = safeName(checked[i].dataset.name || `file_${i + 1}`, used)
+        if (!href) continue
+        if (status) status.textContent = `正在保存到「${dir.name}」(${i + 1}/${checked.length})：${name}…`
+        try {
+          const resp = await fetch(href)
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
+          const fh = await dir.getFileHandle(name, { create: true })
+          const writable = await fh.createWritable()
+          if (resp.body && typeof resp.body.pipeTo === 'function') {
+            await resp.body.pipeTo(writable)
+          } else {
+            await writable.write(await resp.blob())
+            await writable.close()
+          }
+          ok++
+        } catch {
+          if (status) status.textContent = `保存失败：${name}，继续下一份…`
+        }
+      }
+      downloading = false
+      if (status) status.textContent = `已保存 ${ok}/${checked.length} 份资料到你选择的文件夹「${dir.name}」。`
+      sync()
+    })
+    cmdBtn?.addEventListener('click', async () => {
+      const checked = boxes.filter(b => b.checked)
+      if (!checked.length) return
+      const used = new Set<string>()
+      const dirName = courseName.replace(/[\\/:*?"<>|\x00-\x1f]/g, '_')
+      const esc = (s: string) => `'${s.replace(/'/g, "'\\''")}'`
+      const lines = [
+        `mkdir -p ${esc('./' + dirName)}`,
+        ...checked.map((b, i) => {
+          const href = b.dataset.download || b.dataset.raw || ''
+          const name = safeName(b.dataset.name || `file_${i + 1}`, used)
+          return `curl -fL ${esc(href)} -o ${esc('./' + dirName + '/' + name)}`
+        })
+      ]
+      try {
+        await navigator.clipboard.writeText(lines.join(' && \\\n'))
+        if (status) status.textContent = `已复制 ${checked.length} 份资料的终端下载命令，粘贴到你自己的目标目录终端即可一键下载到 ./${dirName}/`
+      } catch {
+        if (status) status.textContent = '浏览器拒绝写入剪贴板，请改用「保存到本地文件夹」或「一键下载所选」。'
+      }
     })
   </script>
 </Base>
