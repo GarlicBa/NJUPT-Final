@@ -2,12 +2,18 @@ import argparse
 import os
 import sys
 from pathlib import Path
+from uuid import uuid4
 
 from jsonschema import ValidationError
 
+from . import probe
 from .files import ROOT, disjoint, locked
 from .pipeline import batch, publisher, scanner
 from .pipeline.classifier import TYPES
+from .qq.approval_bridge import QQApprovalBridge, QQPrivateNotifier
+from .qq.collector import QQGroupFileCollector
+from .qq.onebot_client import OneBotError, OneBotV11Client
+from .storage import BACKENDS
 
 
 def parser():
@@ -37,16 +43,32 @@ def parser():
             action.add_argument("--type", choices=list(TYPES))
             action.add_argument("--title")
     publish = commands.add_parser("publish", parents=[state])
+    publish.add_argument(
+        "--storage-backend", choices=BACKENDS, default=os.getenv("NJUPT_STORAGE_BACKEND") or "local"
+    )
     publish.add_argument("batch_id")
     publish.add_argument("--dry-run", action="store_true")
-    publish.add_argument("--public-dir", type=Path)
-    publish.add_argument("--readme", type=Path, default=ROOT / "README.md")
-    publish.add_argument("--changelog", type=Path, default=ROOT / "CHANGELOG.md")
-    publish.add_argument(
-        "--storage-dir",
-        type=Path,
-        default=ROOT / os.getenv("NJUPT_LOCAL_STORAGE_DIR", "data/storage"),
-    )
+    download = commands.add_parser("probe-download", help="顺序测速并校验公开下载源")
+    download.add_argument("--url", action="append", required=True)
+    download.add_argument("--expected-sha256")
+    sync = commands.add_parser("qq-sync", parents=[state], help="增量采集已授权的群文件")
+    sync.add_argument("--group-id", type=int, required=True)
+    sync.add_argument("--inbox", type=Path, required=True)
+    notify = commands.add_parser("qq-notify", parents=[state], help="私聊发送批次审批清单")
+    notify.add_argument("batch_id")
+    reply = commands.add_parser("qq-reply", parents=[state], help="处理已验证的管理员私聊回复")
+    reply.add_argument("--sender-qq", required=True)
+    reply.add_argument("--text", required=True)
+    reply.add_argument("--message-id", help="自动接入时传原始消息 ID 去重，手工调用默认每次一条")
+    for command in (publish, reply):
+        command.add_argument("--public-dir", type=Path)
+        command.add_argument("--readme", type=Path, default=ROOT / "README.md")
+        command.add_argument("--changelog", type=Path, default=ROOT / "CHANGELOG.md")
+        command.add_argument(
+            "--storage-dir",
+            type=Path,
+            default=ROOT / (os.getenv("NJUPT_LOCAL_STORAGE_DIR") or "data/storage"),
+        )
     commands.add_parser("rollback", parents=[state]).add_argument("batch_id")
     return cli
 
@@ -70,6 +92,7 @@ def run(args, state):
             args.changelog.absolute(),
             args.storage_dir,
             args.dry_run,
+            storage_backend=args.storage_backend,
         )
     elif args.cmd == "rollback":
         publisher.rollback(state, manifest)
@@ -83,10 +106,61 @@ def run(args, state):
         batch.report(manifest, verbose=args.action == "show")
 
 
+def run_qq(args):
+    # The collector and bridge already hold the state lock for each operation.
+    if args.cmd == "qq-sync" and os.getenv("QQ_COLLECTOR_ENABLED") != "true":
+        raise PermissionError("QQ 采集未开启，授权后请设置 QQ_COLLECTOR_ENABLED=true")
+    base = os.getenv("ONEBOT_BASE_URL", "").strip()
+    token = os.getenv("ONEBOT_TOKEN", "").strip()
+    if not base or not token:
+        raise ValueError("请配置 ONEBOT_BASE_URL 与 ONEBOT_TOKEN")
+    client = OneBotV11Client(base, token, enabled=True)
+    if args.cmd == "qq-sync":
+        disjoint(args.inbox, args.state_dir, ROOT / "data/public")
+        counts = QQGroupFileCollector(client, args.inbox, args.state_dir).sync(args.group_id)
+        print("同步完成，下载 {downloaded}，跳过 {skipped}，标记缺失 {removed}。".format(**counts))
+        return
+    admin = os.getenv("ADMIN_QQ_ID")
+    if not admin:
+        raise ValueError("请配置 ADMIN_QQ_ID")
+    notifier = QQPrivateNotifier(client, admin)
+    if args.cmd == "qq-notify":
+        QQApprovalBridge(args.state_dir, admin, notifier).notify_batch(args.batch_id)
+        print("已私聊发送审批清单", args.batch_id)
+        return
+    bridge = QQApprovalBridge(
+        args.state_dir,
+        admin,
+        notifier,
+        readme=args.readme,
+        changelog=args.changelog,
+        storage_dir=args.storage_dir,
+        public_dir=args.public_dir,
+    )
+    # This is a trusted local adapter, not an unauthenticated webhook.
+    result = bridge.handle_event(
+        {
+            "post_type": "message",
+            "message_type": "private",
+            "user_id": args.sender_qq,
+            "message_id": args.message_id if args.message_id is not None else uuid4().hex,
+            "message": args.text,
+        }
+    )
+    print(result)
+
+
 def main(argv=None):
     args = parser().parse_args(argv)
-    state = args.state_dir.resolve()
     try:
+        if args.cmd == "probe-download":
+            results = probe.probe_urls(args.url, args.expected_sha256)
+            print(probe.format_report(results))
+            return 0 if all(r.ok for r in results) else 1
+        if args.cmd.startswith("qq-"):
+            run_qq(args)
+            return 0
+        state = args.state_dir.resolve()
         if args.cmd == "scan":
             disjoint(args.inbox, state, args.public_dir)
             state.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -99,7 +173,7 @@ def main(argv=None):
     except ValidationError as exc:
         print(f"公开数据未通过 Schema 校验：{exc.json_path}", file=sys.stderr)
         return 1
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, OneBotError) as exc:
         print(f"操作失败：{exc}", file=sys.stderr)
         return 1
     return 0

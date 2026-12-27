@@ -17,7 +17,12 @@
   - Python 3.12+（`uv` 管理）本地自动化流水线：`LocalInboxAdapter`、SHA-256 去重与版本更新检测、安全只读提取（防 Zip Slip / 宏脚本 / Prompt Injection）、规则+别名分类与低置信度人工拦截、批次审批 CLI（修改重审、幂等防重）、`dry-run`、本地存储上传与校验、公开 JSON 严格白名单脱敏导出、README 标记区块同步、备份与回滚。
   - 验证：`uv run --python 3.12 pytest -v` 全部 **51/51 通过**，并完成真实 `scan -> approve -> publish --dry-run -> publish -> rollback` 端到端命令行实测。
 
+- **Phase 3 / 4（本地实现与离线验证）**
+  - 保留本地存储、R2 和备用镜像，新增 GitHub Releases 与 Hugging Face Dataset 两种免绑卡后端。发布、校验、回滚共用存储工厂，下载可选 GitHub 加速前缀或 hf-mirror。
+  - 从 `njupt-final` 使用 `probe-download`、`qq-sync`、`qq-notify` 和 `qq-reply`。群文件采集默认关闭，审批沿用私聊身份检查、批次签名和消息去重。
+  - 在 `automation/` 运行 `uv run --python 3.12 pytest -v`，**145/145 通过**（新增 45 项）。`ruff check` 和 `ruff format --check` 均通过。远程存储和新增 CLI 测试使用模拟 HTTP，未连接真实账号或上传资料。
+
 ## 待维护者确认后推进
 
-- **Phase 3（云端存储与部署）**：创建公开仓库 `GarlicBa/NJUPT-Final`、配置 Cloudflare R2 Standard 凭证与国内/校园网下载实测、启用 GitHub Pages。
+- **Phase 3（云端存储与部署）**：按 [部署指引](DEPLOYMENT.md) 创建公开 Release 或 Dataset，配置本地写令牌，完成真实上传、国内宽带与校园网测速并启用 GitHub Pages。R2 为可选备选。
 - **Phase 4（Hermes 与 QQ 接入）**：评估 QQ 群文件接入账号风险并决定采集通道（小号 NapCat / 本地 `data/inbox/`）、接入 Hermes 远程审批与每日 22:00（默认关闭）定时任务。
