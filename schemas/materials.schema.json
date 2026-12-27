@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NJUPT Final Public Materials Index",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "courses",
+      "courseAliases",
+      "type",
+      "keywords",
+      "summary",
+      "format",
+      "sizeBytes",
+      "sha256",
+      "storageKey",
+      "downloadPath",
+      "version",
+      "createdAt",
+      "updatedAt",
+      "source",
+      "licenseStatus",
+      "reviewStatus",
+      "publishStatus"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+      "title": { "type": "string", "minLength": 1 },
+      "publicFilename": { "type": "string" },
+      "courses": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+      "courseAliases": { "type": "array", "items": { "type": "string" } },
+      "type": {
+        "type": "string",
+        "enum": [
+          "历年公开试卷",
+          "复习重点",
+          "知识点总结",
+          "习题及答案",
+          "课程笔记",
+          "课程课件",
+          "其他资料"
+        ]
+      },
+      "college": { "type": ["string", "null"] },
+      "major": { "type": ["string", "null"] },
+      "grade": { "type": ["string", "null"] },
+      "semester": { "type": ["string", "null"] },
+      "examYear": { "type": ["integer", "null"], "minimum": 2000, "maximum": 2100 },
+      "keywords": { "type": "array", "items": { "type": "string" } },
+      "pinyin": { "type": "string" },
+      "initials": { "type": "string" },
+      "summary": { "type": "string" },
+      "format": { "type": "string", "enum": ["pdf", "png", "jpg", "svg", "md", "docx", "pptx", "xlsx", "zip", "txt"] },
+      "sizeBytes": { "type": "integer", "minimum": 0 },
+      "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+      "storageKey": { "type": "string" },
+      "downloadPath": { "type": "string" },
+      "previewable": { "type": "boolean" },
+      "version": { "type": "integer", "minimum": 1 },
+      "versions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["version", "sha256", "updatedAt", "sizeBytes"],
+          "properties": {
+            "version": { "type": "integer", "minimum": 1 },
+            "sha256": { "type": "string" },
+            "updatedAt": { "type": "string" },
+            "sizeBytes": { "type": "integer", "minimum": 0 },
+            "note": { "type": "string" }
+          }
+        }
+      },
+      "createdAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+      "updatedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+      "author": { "type": ["string", "null"] },
+      "source": { "type": "string" },
+      "licenseStatus": { "type": "string", "enum": ["public-open", "contributor-authorized", "sample-demo"] },
+      "reviewStatus": { "type": "string", "enum": ["approved"] },
+      "publishStatus": { "type": "string", "enum": ["published"] },
+      "isSample": { "type": "boolean" }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+web/node_modules/
+web/dist/
+web/.astro/
+.venv/
+automation/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Environment & Secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Private data, staging, local storage, audit logs (NEVER commit)
+data/inbox/*
+!data/inbox/.gitkeep
+data/private/
+data/staging/
+data/storage/
+data/backups/
+data/batches/
+data/logs/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Temporary visual verification artifacts (keep final curated screenshots in docs/screenshots/)
+tmp/
+*.log

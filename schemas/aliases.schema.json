@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NJUPT Final Course Alias Dictionary",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "required": ["courseSlug", "canonicalName", "aliases", "pinyin", "initials"],
+    "properties": {
+      "courseSlug": { "type": "string" },
+      "canonicalName": { "type": "string" },
+      "aliases": { "type": "array", "items": { "type": "string" } },
+      "pinyin": { "type": "string" },
+      "initials": { "type": "string" }
+    }
+  }
+}
