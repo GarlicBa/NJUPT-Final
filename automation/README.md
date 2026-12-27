@@ -1,6 +1,6 @@
 # 邮你复习 · 本地资料管理
 
-在仓库的 `automation/` 下运行，支持 macOS / Linux。默认使用仓库里的 `data/inbox`、`data/private`、`data/public`、`data/storage`、`README.md` 和 `CHANGELOG.md`。默认使用本地存储。选择远程后端会上传审核通过的原文件，CLI 不会推送网站仓库或部署前端。
+在仓库的 `automation/` 下运行，支持 macOS / Linux。默认使用仓库里的 `data/inbox`、`data/private`、`data/public`、`data/storage`、`README.md` 和 `CHANGELOG.md`。默认使用本地存储。选择远程后端会上传审核通过的原文件，只有显式开启自动推送的 `qq-serve` 才会推送网站仓库。
 
 ## 一次审批和发布
 
@@ -33,9 +33,22 @@ uv run njupt-final rollback <batch_id>
 
 本地对象位于 `data/storage/materials/`。可通过 `NJUPT_LOCAL_STORAGE_DIR` 调整存储目录，`NJUPT_PUBLIC_BASE_URL` 指定站内路径（默认 `/files`）或 HTTPS 下载域名。前端会自行补上 `/NJUPT-Final/`。本地存储不会启动 HTTP 服务，需要另行配置静态文件映射才能从网页下载。
 
-`publish --storage-backend` 优先于 `NJUPT_STORAGE_BACKEND`，可选 `local`、`github-releases`、`hf-dataset` 或 `r2`。免绑卡方案与下载测速参见[部署指引](../DEPLOYMENT.md)。`--dry-run` 完全离线。R2 连接需另外安装 `uv sync --extra r2` 并在环境中注入 `R2_BUCKET_NAME`、`R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`、`R2_PUBLIC_BASE_URL` 和 `R2_ACCOUNT_ID` 或 `R2_ENDPOINT_URL`。程序不加载 `.env`。真实部署前须单独确认凭证、授权和下载域名。
+`publish --storage-backend` 优先于 `NJUPT_STORAGE_BACKEND`，可选 `local`、`github-releases`、`hf-dataset` 或 `r2`。免绑卡方案与下载测速参见[部署指引](../DEPLOYMENT.md)。`--dry-run` 完全离线。R2 连接需另外安装 `uv sync --extra r2` 并在环境中注入 `R2_BUCKET_NAME`、`R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`、`R2_PUBLIC_BASE_URL` 和 `R2_ACCOUNT_ID` 或 `R2_ENDPOINT_URL`。除 `qq-serve` 外，其他命令不加载 `.env`。真实部署前须单独确认凭证、授权和下载域名。
 
 `qq-sync` 仅在 `QQ_COLLECTOR_ENABLED=true` 时运行。私聊通知与审批使用 `qq-notify` 和 `qq-reply`，仅限受信任的本机身份或已验签事件。配置见[环境模板](../.env.example)。
+
+## 本机 QQ 对话
+
+在仓库根目录的 `.env` 中填写 `ONEBOT_BASE_URL`、`ONEBOT_TOKEN`、`ADMIN_QQ_ID` 和独立随机密钥 `ONEBOT_WEBHOOK_SECRET`。进程环境优先。获准采集后再填写 `QQ_GROUP_ID` 并设置 `QQ_COLLECTOR_ENABLED=true`。在 OneBot 端将 HTTP 反向上报地址设为 `http://127.0.0.1:8765/`，签名密钥与 Webhook 密钥相同。请勿公开此端口。
+
+```sh
+uv run --python 3.12 njupt-final qq-serve --repo-root ..
+```
+
+- 端口依次取 `--port`、`ONEBOT_WEBHOOK_PORT` 或 8765。服务核验原始请求的 HMAC-SHA1 签名，只接受管理员私聊。签名失败返回 403，安全日志位于 `data/private/qq_security.jsonl`。HTTP 200 表示接收或忽略事件，实际结果由小号私聊回发。任务按接收顺序串行执行，正常退出会处理完队列，进程意外中断后请先核对批次状态。
+- 发送“状态”查看待审批数量和指令。发送“扫描群文件 通原”只递归扫描名为“通原”的一级目录，局部扫描不标记远端删除。省略目录名可全量扫描。收到清单后发送“查看详细清单”，核实后发送“批次号 确认发布”。多个批次时必须带批次号。
+- 发布会同时更新 `data/public/` 和 `web/src/data/` 的四份公开索引。首次没有公开索引时沿用网站现有数据。两处都有索引时以 `data/public/` 为准，启用前请核对两处差异。两份索引都参与本地备份与回滚。
+- 默认 `AUTO_GIT_PUSH=false`。只有项目所有者批准后才可设为 `true` 并显式传入 `--repo-root`。先确认下载源可公开访问，Pages 不会托管本地 `data/storage/`。在与 `origin/main` 同步的本地 `main` 上，服务只提交两套索引和根目录的 README、CHANGELOG。推送成功会触发 Pages 工作流，实际部署结果见 Actions。推送失败后本地发布仍有效，请检查 Git 暂存区、提交与远端状态，无需再次审批。回滚不会自动推送。
 
 ## 验证
 

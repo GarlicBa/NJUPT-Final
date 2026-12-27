@@ -85,8 +85,8 @@ def material(item, course, previous, date, key, url):
     }
 
 
-def prepare(batch, public, readme, changelog, store):
-    data = read_public(public)
+def prepare(batch, public, readme, changelog, store, *, web_data_dir=None):
+    data = read_public(public, fallback=web_data_dir)
     hashes, topics = public_index(data)
     courses = {c["slug"]: c for c in data["courses"]}
     materials = {m["id"]: m for m in data["materials"]}
@@ -142,6 +142,12 @@ def prepare(batch, public, readme, changelog, store):
         },
     )
     outputs = {public / f"{name}.json": encode(projected(name, data[name])) for name in NAMES}
+    if web_data_dir is not None:
+        for path, content in list(outputs.items()):
+            target = web_data_dir / path.name
+            if target.is_symlink():
+                raise ValueError("前端索引禁止使用符号链接")
+            outputs[target] = content
     outputs[readme] = readme_sync.render(readme.read_bytes(), data)
     old_log = changelog.read_bytes() if changelog.exists() else b""
     outputs[changelog] = old_log + f"\n## {date} · {batch['id']}\n\n- {summary}\n".encode()
@@ -189,18 +195,30 @@ def restore(folder, journal, store, *, partial=False):
 
 
 def publish(
-    state, batch, public, readme, changelog, storage, dry_run=False, *, storage_backend=None
+    state,
+    batch,
+    public,
+    readme,
+    changelog,
+    storage,
+    dry_run=False,
+    *,
+    storage_backend=None,
+    web_data_dir=None,
 ):
     if batch["status"] == "published":
         raise ValueError("已发布，拒绝重复执行")
     if batch["status"] != "approved" or batch.get("approval") != signature(batch):
         raise ValueError("未审批或清单已变更，禁止发布")
-    disjoint(state, public, readme, changelog, storage, Path(batch["inbox"]))
+    destinations = [state, public, readme, changelog, storage, Path(batch["inbox"])]
+    if web_data_dir is not None:
+        destinations.append(web_data_dir)
+    disjoint(*destinations)
     if readme.is_symlink() or changelog.is_symlink():
         raise ValueError("文档禁止使用符号链接")
     config = storage_config(storage, storage_backend)
     store = backend(config, dry_run)
-    outputs, uploads = prepare(batch, public, readme, changelog, store)
+    outputs, uploads = prepare(batch, public, readme, changelog, store, web_data_dir=web_data_dir)
     print(f"拟上传并校验 {len(uploads)} 个新对象，复用 {len(selected(batch)) - len(uploads)} 个。")
     for _, key, _ in uploads:
         print("  SHA-256", key)

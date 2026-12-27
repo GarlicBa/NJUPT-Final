@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 from uuid import uuid4
 
+from dotenv import load_dotenv
 from jsonschema import ValidationError
 
 from . import probe
@@ -13,6 +14,7 @@ from .pipeline.classifier import TYPES
 from .qq.approval_bridge import QQApprovalBridge, QQPrivateNotifier
 from .qq.collector import QQGroupFileCollector
 from .qq.onebot_client import OneBotError, OneBotV11Client
+from .qq.webhook_server import OneBotWebhookServer
 from .storage import BACKENDS
 
 
@@ -54,6 +56,11 @@ def parser():
     sync = commands.add_parser("qq-sync", parents=[state], help="增量采集已授权的群文件")
     sync.add_argument("--group-id", type=int, required=True)
     sync.add_argument("--inbox", type=Path, required=True)
+    serve = commands.add_parser("qq-serve", help="监听 OneBot v11 签名私聊事件")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, help="默认 ONEBOT_WEBHOOK_PORT 或 8765")
+    serve.add_argument("--repo-root", type=Path, help="仓库根目录，自动推送时须显式指定")
+    serve.add_argument("--allow-non-loopback", action="store_true", help="允许监听非回环地址")
     notify = commands.add_parser("qq-notify", parents=[state], help="私聊发送批次审批清单")
     notify.add_argument("batch_id")
     reply = commands.add_parser("qq-reply", parents=[state], help="处理已验证的管理员私聊回复")
@@ -106,7 +113,44 @@ def run(args, state):
         batch.report(manifest, verbose=args.action == "show")
 
 
+def serve_qq(args, root, client, admin, notifier):
+    state = root / "data/private"
+    bridge = QQApprovalBridge(
+        state,
+        admin,
+        notifier,
+        readme=root / "README.md",
+        changelog=root / "CHANGELOG.md",
+        storage_dir=root / (os.getenv("NJUPT_LOCAL_STORAGE_DIR") or "data/storage"),
+        public_dir=root / "data/public",
+        web_data_dir=root / "web/src/data",
+        repo_root=args.repo_root,
+        auto_git_push=os.getenv("AUTO_GIT_PUSH") == "true",
+    )
+    collector = group_id = None
+    if os.getenv("QQ_COLLECTOR_ENABLED") == "true":
+        group_id = int(os.getenv("QQ_GROUP_ID") or 0)
+        collector = QQGroupFileCollector(client, root / "data/inbox", state)
+    port = args.port if args.port is not None else int(os.getenv("ONEBOT_WEBHOOK_PORT") or 8765)
+    with OneBotWebhookServer(
+        bridge,
+        collector=collector,
+        group_id=group_id,
+        host=args.host,
+        port=port,
+        allow_non_loopback=args.allow_non_loopback,
+    ) as server:
+        print(f"OneBot Webhook 正在监听 {args.host}:{server.server_port}")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print("停止监听，等待已接收的指令执行完毕。")
+
+
 def run_qq(args):
+    if args.cmd == "qq-serve":
+        root = (args.repo_root or ROOT).resolve()
+        load_dotenv(root / ".env", override=False, interpolate=False)
     # The collector and bridge already hold the state lock for each operation.
     if args.cmd == "qq-sync" and os.getenv("QQ_COLLECTOR_ENABLED") != "true":
         raise PermissionError("QQ 采集未开启，授权后请设置 QQ_COLLECTOR_ENABLED=true")
@@ -124,6 +168,8 @@ def run_qq(args):
     if not admin:
         raise ValueError("请配置 ADMIN_QQ_ID")
     notifier = QQPrivateNotifier(client, admin)
+    if args.cmd == "qq-serve":
+        return serve_qq(args, root, client, admin, notifier)
     if args.cmd == "qq-notify":
         QQApprovalBridge(args.state_dir, admin, notifier).notify_batch(args.batch_id)
         print("已私聊发送审批清单", args.batch_id)

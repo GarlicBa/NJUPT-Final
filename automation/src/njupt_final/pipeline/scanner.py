@@ -61,17 +61,20 @@ def link_existing_topics(items, materials):
             item["topic"] = matches[0]
 
 
-def scan(inbox: Path, state: Path, public: Path, threshold=0.7):
+def scan(inbox: Path, state: Path, public: Path, threshold=0.7, *, paths=None, web_data_dir=None):
     if not 0 <= threshold <= 1:
         raise ValueError("置信度阈值应在 0 至 1 之间")
     disjoint(inbox, state, public)
     source = LocalInboxAdapter(inbox)
-    data = read_public(public)
+    data = read_public(public, fallback=web_data_dir)
     hashes, topics = public_index(data)
     courses = catalog(data["courses"])
     # The private manifests are also the library of reserved/published digests.
+    reviewed = set()
     for prior in batches(state):
         if prior["status"] in {"pending_review", "approved", "published"}:
+            if paths is not None and prior["inbox"] == str(source.root):
+                reviewed.update((i["relative"], i["sha256"]) for i in prior["items"])
             for i in selected(prior):
                 hashes.add(i["sha256"])
                 if prior["status"] != "published":
@@ -82,10 +85,15 @@ def scan(inbox: Path, state: Path, public: Path, threshold=0.7):
     )
     context = hashlib.sha256(encode([3, str(source.root), rules, threshold])).hexdigest()
     cache = state / "checkpoints" / hashlib.sha256(str(source.root).encode()).hexdigest()
+    files = source.files() if paths is None else (source.checked(name) for name in paths)
     items = [
         inspect_file(p, p.relative_to(source.root), courses, threshold, cache, context)
-        for p in source.files()
+        for p in files
     ]
+    if paths is not None:
+        items = [i for i in items if (i["relative"], i["sha256"]) not in reviewed]
+        if all(i["sha256"] in hashes for i in items):
+            return None
     link_existing_topics(items, data["materials"])
     batch_id = f"batch-{now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:8]}"
     batch = {
