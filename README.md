@@ -6,6 +6,7 @@
 
 - **在线访问（规划地址）**：https://garlicba.github.io/NJUPT-Final/
 - **贡献资料**：见 [CONTRIBUTING.md](./CONTRIBUTING.md)
+- **相关南邮开源资料仓库**：[NJUPTFreeExams/NJUPT-General-Free-Exams](https://github.com/NJUPTFreeExams/NJUPT-General-Free-Exams)（早期南邮公开试卷仓库，推荐互为补充）
 - **部署与维护**：见 [DEPLOYMENT.md](./DEPLOYMENT.md)
 
 ## 当前收录概况
