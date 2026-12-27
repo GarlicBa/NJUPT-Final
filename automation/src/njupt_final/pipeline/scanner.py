@@ -25,8 +25,6 @@ def inspect_file(path, relative, courses, threshold, cache, context):
             return prior["item"]
     digest = sha256(path)
     fmt = path.suffix[1:].lower()
-    if fmt == "jpeg":
-        fmt = "jpg"
     fields = classify(relative, extract(path, fmt), courses, threshold)
     if before != fingerprint():
         raise ValueError("扫描时原文件发生变化，请重试")
@@ -83,7 +81,7 @@ def scan(inbox: Path, state: Path, public: Path, threshold=0.7, *, paths=None, w
         (slug, c["name"], c["pinyin"], sorted(set(c["aliases"]) - {c["name"]}))
         for slug, c in courses.items()
     )
-    context = hashlib.sha256(encode([3, str(source.root), rules, threshold])).hexdigest()
+    context = hashlib.sha256(encode([4, str(source.root), rules, threshold])).hexdigest()
     cache = state / "checkpoints" / hashlib.sha256(str(source.root).encode()).hexdigest()
     files = source.files() if paths is None else (source.checked(name) for name in paths)
     items = [

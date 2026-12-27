@@ -5,11 +5,13 @@ from dataclasses import dataclass
 from itertools import islice
 from pathlib import Path, PureWindowsPath
 from typing import Protocol
-from zipfile import ZipFile
+from xml.etree.ElementTree import XMLParser
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from pypdf import PdfReader
 
 LIMIT = 64 * 1024
+OFFICE_XML_LIMIT = 8 * 1024 * 1024
 INJECTION = re.compile(
     r"ignore.{0,60}(instructions?|previous|above|prompt)|system\s*(prompt|message|:)|"
     r"forget.{0,40}instructions?|<\|?(?:system|assistant)|"
@@ -38,7 +40,26 @@ DANGEROUS = {
     ".scr",
     ".lnk",
 }
-OFFICE = {"docx": "word/", "xlsx": "xl/", "pptx": "ppt/"}
+OFFICE_XML = {
+    "docx": re.compile(r"word/document\.xml"),
+    "pptx": re.compile(r"ppt/slides/slide[0-9]+\.xml"),
+}
+# Opaque formats are never unpacked or launched. These signatures identify the
+# container only, so the existing approval gate still applies to the original.
+OLE = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+SIGNATURES = {
+    "doc": OLE,
+    "ppt": OLE,
+    "xls": OLE,
+    "png": b"\x89PNG\r\n\x1a\n",
+    "jpg": b"\xff\xd8\xff",
+    "jpeg": b"\xff\xd8\xff",
+    "rar": (b"Rar!\x1a\x07\x00", b"Rar!\x1a\x07\x01\x00"),
+    "7z": b"7z\xbc\xaf\x27\x1c",
+    "mp3": (b"ID3", b"\xff\xfb", b"\xff\xfa", b"\xff\xf3", b"\xff\xf2", b"\xff\xe3", b"\xff\xe2"),
+}
+ARCHIVES = {"zip", "xlsx", *OFFICE_XML}
+SUPPORTED = {"txt", "md", "pdf", "webp", *ARCHIVES, *SIGNATURES}
 
 
 class OCRProvider(Protocol):
@@ -55,6 +76,57 @@ class Evidence:
     text: str = ""
     warning: str = ""
     blocked: bool = False
+
+
+class OfficeText:
+    """Stream text runs without building a tree or accepting entity declarations."""
+
+    def __init__(self):
+        self.parts = []
+        self.in_text = False
+
+    def doctype(self, *args):
+        raise ValueError("Office XML 禁止 DTD")
+
+    def start(self, tag, attrs):
+        local = tag.rsplit("}", 1)[-1]
+        if local == "t":
+            self.in_text = True
+        elif local in {"p", "br", "tab"}:
+            self.parts.append("\n")
+
+    def end(self, tag):
+        if tag.rsplit("}", 1)[-1] == "t":
+            self.in_text = False
+
+    def data(self, text):
+        if self.in_text:
+            self.parts.append(text)
+
+    def close(self):
+        return "".join(self.parts).strip()
+
+
+def office_text(archive, fmt):
+    parts = [i for i in archive.infolist() if OFFICE_XML[fmt].fullmatch(i.filename)]
+    if not parts or len({i.filename for i in parts}) != len(parts):
+        return Evidence("", "Office 正文缺失或重复", True)
+    if fmt == "pptx":
+        parts.sort(key=lambda i: (len(i.filename), i.filename))
+    remaining = OFFICE_XML_LIMIT
+    texts = []
+    for info in parts:
+        if info.file_size > remaining or info.compress_type not in {ZIP_STORED, ZIP_DEFLATED}:
+            return Evidence("", "Office 正文过大或压缩方式受限", True)
+        with archive.open(info) as stream:
+            data = stream.read(remaining + 1)
+        remaining -= len(data)
+        if remaining < 0 or len(data) != info.file_size:
+            return Evidence("", "Office 正文大小异常", True)
+        parser = XMLParser(target=OfficeText())
+        parser.feed(data)
+        texts.append(parser.close())
+    return Evidence("\n".join(texts))
 
 
 def inspect_archive(path, fmt):
@@ -76,10 +148,12 @@ def inspect_archive(path, fmt):
             ):
                 return Evidence("", "压缩包含危险路径、加密文件或程序", True)
             names.append(name)
-    if fmt in OFFICE:
-        if not any(name.startswith(OFFICE[fmt]) for name in names):
-            return Evidence("", "Office 格式不符", True)
-        return Evidence("", "Office 文档须人工确认")
+        if fmt in OFFICE_XML:
+            return office_text(archive, fmt)
+        if fmt == "xlsx":
+            if not any(name.startswith("xl/") for name in names):
+                return Evidence("", "Office 格式不符", True)
+            return Evidence("", "Office 文档须人工确认")
     return Evidence("\n".join(names)[:LIMIT])
 
 
@@ -101,16 +175,17 @@ def extract(path: Path, fmt: str, ocr: OCRProvider | None = None) -> Evidence:
                 )
             if not text.strip():
                 text = (ocr or NoopOCRProvider()).read(path)
-        elif fmt in {"zip", *OFFICE} and header.startswith(b"PK"):
+        elif fmt in ARCHIVES and header.startswith(b"PK"):
             archive = inspect_archive(path, fmt)
             if archive.warning:
                 return archive
             text = archive.text
         elif (
-            fmt == "png"
-            and header.startswith(b"\x89PNG\r\n\x1a\n")
-            or fmt == "jpg"
-            and header.startswith(b"\xff\xd8\xff")
+            fmt in SIGNATURES
+            and header.startswith(SIGNATURES[fmt])
+            or fmt == "webp"
+            and header.startswith(b"RIFF")
+            and header[8:12] == b"WEBP"
         ):
             return Evidence()
         else:
