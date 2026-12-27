@@ -53,7 +53,13 @@
       "pinyin": { "type": "string" },
       "initials": { "type": "string" },
       "summary": { "type": "string" },
-      "format": { "type": "string", "enum": ["pdf", "png", "jpg", "svg", "md", "docx", "pptx", "xlsx", "zip", "txt"] },
+      "format": {
+        "type": "string",
+        "enum": [
+          "pdf", "png", "jpg", "svg", "md", "docx", "pptx", "xlsx", "zip", "txt",
+          "doc", "ppt", "xls", "rar", "7z", "mp3", "jpeg", "webp"
+        ]
+      },
       "sizeBytes": { "type": "integer", "minimum": 0 },
       "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
       "storageKey": { "type": "string" },
