@@ -49,7 +49,7 @@ p { margin: 8px 0 }
 a, .link { color: var(--accent); text-decoration: none }
 a:hover, .link:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent-underline) }
 :focus-visible { outline: 2px solid var(--accent-underline); outline-offset: 3px }
-button, select, .primary {
+button, select, .primary, .button-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -64,7 +64,7 @@ button, select, .primary {
   flex-shrink: 0;
   letter-spacing: normal;
 }
-button:hover, button[aria-pressed="true"], button.active { background: var(--accent-soft) }
+button:hover, button[aria-pressed="true"], button.active, .button-link:hover { background: var(--accent-soft); text-decoration: none }
 .primary { color: var(--bg); background: var(--accent); border-color: var(--accent) }
 .primary:hover { color: var(--bg); background: var(--accent-hover); text-decoration: none }
 .link, .link:hover { border: 0; padding: 0; background: none }

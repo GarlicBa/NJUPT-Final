@@ -32,7 +32,7 @@ const files = forCourse(c.slug)
           <td><span class="file-pick"><input type="checkbox" class="pick-item" data-download={downloadUrl(m.downloadPath)} data-name={m.publicFilename ?? m.title} aria-label={`选择 ${m.title}`}/><a href={materialUrl(m.id)}>{m.title}</a></span></td>
           <td>{m.examYear ?? '—'}</td><td>{m.format.toUpperCase()}</td><td>{size(m.sizeBytes)}</td>
           <td><span class="mobile">更新于 </span>{m.updatedAt}</td>
-          <td>{canPreview(m) ? <button class="link" data-preview={url(m.downloadPath)} data-title={m.title} data-format={m.format}>预览</button> : <span class="desktop">—</span>}</td>
+          <td>{canPreview(m) ? <a href={url(m.downloadPath)} target="_blank" rel="noopener">预览</a> : <span class="desktop">—</span>}</td>
           <td><a href={downloadUrl(m.downloadPath)} download={m.publicFilename ?? true}>下载</a></td>
         </tr>)}</tbody>
       </table>

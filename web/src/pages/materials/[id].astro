@@ -17,7 +17,7 @@ const feedback = issues + '?title=' + encodeURIComponent('资料反馈 · ' + m.
   <h1>{m.title}</h1>
   <p>{m.summary}</p>
   <div class="actions">
-    {canPreview(m) && <button data-preview={file} data-title={m.title} data-format={m.format}>展开预览</button>}
+    {canPreview(m) && <a class="button-link" href={file} target="_blank" rel="noopener">在线预览 ↗</a>}
     <a class="primary" href={downloadUrl(m.downloadPath)} download={m.publicFilename ?? true}>下载文件</a>
     <Favorite kind="materials" id={m.id}/>
     <button id="copy">复制分享链接</button>
