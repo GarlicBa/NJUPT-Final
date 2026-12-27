@@ -5,6 +5,8 @@ interface Props { title?: string; description?: string; missing?: boolean }
 const {title, description = '南京邮电大学本科生期末复习资料共享平台。按课程检索、收藏和下载公开资料，由 GarlicBa 维护的非官方公益项目。', missing} = Astro.props
 const fullTitle = title ? title + ' · 邮你复习' : '邮你复习 · NJUPT Final'
 const canonical = new URL(missing ? url('404.html') : Astro.url.pathname, Astro.site)
+const cover = new URL(url('og-cover.svg'), Astro.site)
+const coverAlt = '邮你复习 · NJUPT Final，南京邮电大学本科生期末复习资料共享平台'
 const links = [
   ['课程目录', '#courses'], ['最近更新', 'updates/'], ['我的收藏', 'favorites/'],
   ['贡献资料', 'contribute/'], ['关于', 'about/']
@@ -22,6 +24,14 @@ const links = [
     <meta property="og:title" content={fullTitle}/>
     <meta property="og:description" content={description}/>
     <meta property="og:url" content={canonical}/>
+    <meta property="og:image" content={cover}/>
+    <meta property="og:image:type" content="image/svg+xml"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content={coverAlt}/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:image" content={cover}/>
+    <meta name="twitter:image:alt" content={coverAlt}/>
     {missing && <meta name="robots" content="noindex"/>}
     <link rel="canonical" href={canonical}/>
     <link rel="icon" type="image/svg+xml" href={url('book.svg')}/>
