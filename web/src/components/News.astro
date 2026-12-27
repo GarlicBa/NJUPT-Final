@@ -1,0 +1,13 @@
+---
+import { updates } from '../lib/catalog'
+import { materialUrl, courseUrl, url } from '../lib/paths'
+const { limit } = Astro.props
+---
+<ul class="news">
+  {updates.slice(0, limit).map(item =>
+    <li>
+      <time datetime={item.date}>[{item.date}]</time>
+      <a href={item.materialIds.length === 1 ? materialUrl(item.materialIds[0]) :
+        item.courseSlugs.length ? courseUrl(item.courseSlugs[0]) : url('#courses')}>{item.summary}</a>
+    </li>)}
+</ul>

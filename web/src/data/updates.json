@@ -1,0 +1,242 @@
+[
+  {
+    "id": "update-calculus",
+    "date": "2026-12-26",
+    "summary": "[示例] 新增《高等数学》期末复习清单",
+    "courseSlugs": [
+      "calculus"
+    ],
+    "materialIds": [
+      "calculus-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-physics",
+    "date": "2026-12-25",
+    "summary": "[示例] 新增《大学物理》期末复习清单",
+    "courseSlugs": [
+      "physics"
+    ],
+    "materialIds": [
+      "physics-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-computer-organization",
+    "date": "2026-12-24",
+    "summary": "[示例] 新增《计算机组成原理》期末复习清单",
+    "courseSlugs": [
+      "computer-organization"
+    ],
+    "materialIds": [
+      "computer-organization-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-databases",
+    "date": "2026-12-23",
+    "summary": "[示例] 新增《数据库原理》期末复习清单",
+    "courseSlugs": [
+      "databases"
+    ],
+    "materialIds": [
+      "databases-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-communications",
+    "date": "2026-12-22",
+    "summary": "[示例] 新增《通信原理》期末复习清单",
+    "courseSlugs": [
+      "communications"
+    ],
+    "materialIds": [
+      "communications-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-circuits",
+    "date": "2026-12-21",
+    "summary": "[示例] 新增《电路分析》期末复习清单",
+    "courseSlugs": [
+      "circuits"
+    ],
+    "materialIds": [
+      "circuits-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-management",
+    "date": "2026-12-20",
+    "summary": "[示例] 新增《管理学》期末复习清单",
+    "courseSlugs": [
+      "management"
+    ],
+    "materialIds": [
+      "management-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-linear-algebra",
+    "date": "2026-12-19",
+    "summary": "[示例] 新增《线性代数》期末复习清单",
+    "courseSlugs": [
+      "linear-algebra"
+    ],
+    "materialIds": [
+      "linear-algebra-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-english",
+    "date": "2026-12-18",
+    "summary": "[示例] 新增《大学英语》期末复习清单",
+    "courseSlugs": [
+      "english"
+    ],
+    "materialIds": [
+      "english-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-data-structures",
+    "date": "2026-12-17",
+    "summary": "[示例] 新增《数据结构》期末复习清单",
+    "courseSlugs": [
+      "data-structures"
+    ],
+    "materialIds": [
+      "data-structures-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-analog-electronics",
+    "date": "2026-12-16",
+    "summary": "[示例] 新增《模拟电子技术》期末复习清单",
+    "courseSlugs": [
+      "analog-electronics"
+    ],
+    "materialIds": [
+      "analog-electronics-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-signals-and-systems",
+    "date": "2026-12-15",
+    "summary": "[示例] 新增《信号与系统》期末复习清单",
+    "courseSlugs": [
+      "signals-and-systems"
+    ],
+    "materialIds": [
+      "signals-and-systems-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-engineering-drawing",
+    "date": "2026-12-14",
+    "summary": "[示例] 新增《工程制图》期末复习清单",
+    "courseSlugs": [
+      "engineering-drawing"
+    ],
+    "materialIds": [
+      "engineering-drawing-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-accounting",
+    "date": "2026-12-13",
+    "summary": "[示例] 新增《基础会计》期末复习清单",
+    "courseSlugs": [
+      "accounting"
+    ],
+    "materialIds": [
+      "accounting-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-probability",
+    "date": "2026-12-12",
+    "summary": "[示例] 新增《概率论与数理统计》期末复习清单",
+    "courseSlugs": [
+      "probability"
+    ],
+    "materialIds": [
+      "probability-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-computer-networks",
+    "date": "2026-12-11",
+    "summary": "[示例] 新增《计算机网络》期末复习清单",
+    "courseSlugs": [
+      "computer-networks"
+    ],
+    "materialIds": [
+      "computer-networks-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-operating-systems",
+    "date": "2026-12-10",
+    "summary": "[示例] 新增《操作系统》期末复习清单",
+    "courseSlugs": [
+      "operating-systems"
+    ],
+    "materialIds": [
+      "operating-systems-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-digital-electronics",
+    "date": "2026-12-09",
+    "summary": "[示例] 新增《数字电子技术》期末复习清单",
+    "courseSlugs": [
+      "digital-electronics"
+    ],
+    "materialIds": [
+      "digital-electronics-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-dsp",
+    "date": "2026-12-08",
+    "summary": "[示例] 新增《数字信号处理》期末复习清单",
+    "courseSlugs": [
+      "dsp"
+    ],
+    "materialIds": [
+      "dsp-2024-review"
+    ],
+    "isSample": true
+  },
+  {
+    "id": "update-economics",
+    "date": "2026-12-07",
+    "summary": "[示例] 新增《经济学原理》期末复习清单",
+    "courseSlugs": [
+      "economics"
+    ],
+    "materialIds": [
+      "economics-2024-review"
+    ],
+    "isSample": true
+  }
+]

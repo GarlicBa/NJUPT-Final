@@ -1,0 +1,2364 @@
+[
+  {
+    "id": "calculus-2024-review",
+    "title": "[示例] 高等数学 2024 年复习清单",
+    "courses": [
+      "calculus"
+    ],
+    "courseAliases": [
+      "高数",
+      "高数上",
+      "高数下",
+      "gaoshu",
+      "gs",
+      "Calculus",
+      "Advanced Mathematics"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]高等数学_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-26",
+    "updatedAt": "2026-12-26",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "calculus-2025-practice",
+    "title": "[示例] 高等数学 2025 年基础练习与参考答案",
+    "courses": [
+      "calculus"
+    ],
+    "courseAliases": [
+      "高数",
+      "高数上",
+      "高数下",
+      "gaoshu",
+      "gs",
+      "Calculus",
+      "Advanced Mathematics"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]高等数学_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "calculus-2023-concepts",
+    "title": "[示例] 高等数学 2023 年知识点梳理图",
+    "courses": [
+      "calculus"
+    ],
+    "courseAliases": [
+      "高数",
+      "高数上",
+      "高数下",
+      "gaoshu",
+      "gs",
+      "Calculus",
+      "Advanced Mathematics"
+    ],
+    "type": "知识点总结",
+    "keywords": [
+      "期末",
+      "知识点总结",
+      "知识点梳理图"
+    ],
+    "summary": "用定义、适用条件和例题梳理概念的通用示意图。课程和年份仅用于检索演示。",
+    "format": "svg",
+    "publicFilename": "[示例]高等数学_2023_知识点总结.svg",
+    "examYear": 2023,
+    "sha256": "a51f9c04b3800cbe5387d2d9487ec0438335583807704a32fc35bdd6561ee7a0",
+    "sizeBytes": 1221,
+    "storageKey": "sample-files/concepts.svg",
+    "downloadPath": "/sample-files/concepts.svg",
+    "previewable": true,
+    "createdAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "calculus-2025-notes",
+    "title": "[示例] 高等数学 2025 年复习笔记模板",
+    "courses": [
+      "calculus"
+    ],
+    "courseAliases": [
+      "高数",
+      "高数上",
+      "高数下",
+      "gaoshu",
+      "gs",
+      "Calculus",
+      "Advanced Mathematics"
+    ],
+    "type": "课程笔记",
+    "keywords": [
+      "期末",
+      "课程笔记",
+      "复习笔记模板"
+    ],
+    "summary": "可自行填写的 Markdown 笔记，含错题记录表。课程和年份仅用于检索演示。",
+    "format": "md",
+    "publicFilename": "[示例]高等数学_2025_课程笔记.md",
+    "examYear": 2025,
+    "sha256": "33ebfba1a623c1c4e8517d4a26eeff47ab39c800c02acb08bb2af0581345a4c8",
+    "sizeBytes": 421,
+    "storageKey": "sample-files/notes.md",
+    "downloadPath": "/sample-files/notes.md",
+    "previewable": false,
+    "createdAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "calculus-2024-study-kit",
+    "title": "[示例] 高等数学 2024 年复习工具包",
+    "courses": [
+      "calculus"
+    ],
+    "courseAliases": [
+      "高数",
+      "高数上",
+      "高数下",
+      "gaoshu",
+      "gs",
+      "Calculus",
+      "Advanced Mathematics"
+    ],
+    "type": "其他资料",
+    "keywords": [
+      "期末",
+      "其他资料",
+      "复习工具包"
+    ],
+    "summary": "包含笔记模板和知识点梳理图的压缩包。课程和年份仅用于检索演示。",
+    "format": "zip",
+    "publicFilename": "[示例]高等数学_2024_其他资料.zip",
+    "examYear": 2024,
+    "sha256": "97723e7ae2bf36487536a8896067d1bca953a5437482023cd1ab91f30aea1b5c",
+    "sizeBytes": 1162,
+    "storageKey": "sample-files/study-kit.zip",
+    "downloadPath": "/sample-files/study-kit.zip",
+    "previewable": false,
+    "createdAt": "2026-12-18",
+    "updatedAt": "2026-12-18",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "calculus-2023-practice-demo",
+    "title": "[示例] 高等数学 2023 年试卷栏目测试",
+    "courses": [
+      "calculus"
+    ],
+    "courseAliases": [
+      "高数",
+      "高数上",
+      "高数下",
+      "gaoshu",
+      "gs",
+      "Calculus",
+      "Advanced Mathematics"
+    ],
+    "type": "历年公开试卷",
+    "keywords": [
+      "期末",
+      "历年公开试卷",
+      "试卷栏目测试"
+    ],
+    "summary": "通用练习与解答，用于演示试卷栏目。文件不含真实试题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]高等数学_2023_历年公开试卷.pdf",
+    "examYear": 2023,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "calculus-2024-review-demo",
+    "title": "[示例] 高等数学 2024 年课件栏目测试",
+    "courses": [
+      "calculus"
+    ],
+    "courseAliases": [
+      "高数",
+      "高数上",
+      "高数下",
+      "gaoshu",
+      "gs",
+      "Calculus",
+      "Advanced Mathematics"
+    ],
+    "type": "课程课件",
+    "keywords": [
+      "期末",
+      "课程课件",
+      "课件栏目测试"
+    ],
+    "summary": "以通用复习清单演示课件栏目。文件不含授课内容。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]高等数学_2024_课程课件.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "linear-algebra-2024-review",
+    "title": "[示例] 线性代数 2024 年复习清单",
+    "courses": [
+      "linear-algebra"
+    ],
+    "courseAliases": [
+      "线代",
+      "xiandai",
+      "xd",
+      "Linear Algebra"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]线性代数_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-19",
+    "updatedAt": "2026-12-19",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "linear-algebra-2025-practice",
+    "title": "[示例] 线性代数 2025 年基础练习与参考答案",
+    "courses": [
+      "linear-algebra"
+    ],
+    "courseAliases": [
+      "线代",
+      "xiandai",
+      "xd",
+      "Linear Algebra"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]线性代数_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-17",
+    "updatedAt": "2026-12-17",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "linear-algebra-2025-notes",
+    "title": "[示例] 线性代数 2025 年复习笔记模板",
+    "courses": [
+      "linear-algebra"
+    ],
+    "courseAliases": [
+      "线代",
+      "xiandai",
+      "xd",
+      "Linear Algebra"
+    ],
+    "type": "课程笔记",
+    "keywords": [
+      "期末",
+      "课程笔记",
+      "复习笔记模板"
+    ],
+    "summary": "可自行填写的 Markdown 笔记，含错题记录表。课程和年份仅用于检索演示。",
+    "format": "md",
+    "publicFilename": "[示例]线性代数_2025_课程笔记.md",
+    "examYear": 2025,
+    "sha256": "33ebfba1a623c1c4e8517d4a26eeff47ab39c800c02acb08bb2af0581345a4c8",
+    "sizeBytes": 421,
+    "storageKey": "sample-files/notes.md",
+    "downloadPath": "/sample-files/notes.md",
+    "previewable": false,
+    "createdAt": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "probability-2024-review",
+    "title": "[示例] 概率论与数理统计 2024 年复习清单",
+    "courses": [
+      "probability"
+    ],
+    "courseAliases": [
+      "概统",
+      "概率论",
+      "概率统计",
+      "gaitong",
+      "gt",
+      "Probability and Statistics"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]概率论与数理统计_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "probability-2025-practice",
+    "title": "[示例] 概率论与数理统计 2025 年基础练习与参考答案",
+    "courses": [
+      "probability"
+    ],
+    "courseAliases": [
+      "概统",
+      "概率论",
+      "概率统计",
+      "gaitong",
+      "gt",
+      "Probability and Statistics"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]概率论与数理统计_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "probability-2024-study-kit",
+    "title": "[示例] 概率论与数理统计 2024 年复习工具包",
+    "courses": [
+      "probability"
+    ],
+    "courseAliases": [
+      "概统",
+      "概率论",
+      "概率统计",
+      "gaitong",
+      "gt",
+      "Probability and Statistics"
+    ],
+    "type": "其他资料",
+    "keywords": [
+      "期末",
+      "其他资料",
+      "复习工具包"
+    ],
+    "summary": "包含笔记模板和知识点梳理图的压缩包。课程和年份仅用于检索演示。",
+    "format": "zip",
+    "publicFilename": "[示例]概率论与数理统计_2024_其他资料.zip",
+    "examYear": 2024,
+    "sha256": "97723e7ae2bf36487536a8896067d1bca953a5437482023cd1ab91f30aea1b5c",
+    "sizeBytes": 1162,
+    "storageKey": "sample-files/study-kit.zip",
+    "downloadPath": "/sample-files/study-kit.zip",
+    "previewable": false,
+    "createdAt": "2026-12-08",
+    "updatedAt": "2026-12-08",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "physics-2024-review",
+    "title": "[示例] 大学物理 2024 年复习清单",
+    "courses": [
+      "physics"
+    ],
+    "courseAliases": [
+      "大物",
+      "dawu",
+      "dw",
+      "College Physics"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]大学物理_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "physics-2025-practice",
+    "title": "[示例] 大学物理 2025 年基础练习与参考答案",
+    "courses": [
+      "physics"
+    ],
+    "courseAliases": [
+      "大物",
+      "dawu",
+      "dw",
+      "College Physics"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]大学物理_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "physics-2023-practice-demo",
+    "title": "[示例] 大学物理 2023 年试卷栏目测试",
+    "courses": [
+      "physics"
+    ],
+    "courseAliases": [
+      "大物",
+      "dawu",
+      "dw",
+      "College Physics"
+    ],
+    "type": "历年公开试卷",
+    "keywords": [
+      "期末",
+      "历年公开试卷",
+      "试卷栏目测试"
+    ],
+    "summary": "通用练习与解答，用于演示试卷栏目。文件不含真实试题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]大学物理_2023_历年公开试卷.pdf",
+    "examYear": 2023,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "english-2024-review",
+    "title": "[示例] 大学英语 2024 年复习清单",
+    "courses": [
+      "english"
+    ],
+    "courseAliases": [
+      "大英",
+      "daying",
+      "dy",
+      "College English"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]大学英语_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-18",
+    "updatedAt": "2026-12-18",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "english-2025-practice",
+    "title": "[示例] 大学英语 2025 年基础练习与参考答案",
+    "courses": [
+      "english"
+    ],
+    "courseAliases": [
+      "大英",
+      "daying",
+      "dy",
+      "College English"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]大学英语_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "english-2024-review-demo",
+    "title": "[示例] 大学英语 2024 年课件栏目测试",
+    "courses": [
+      "english"
+    ],
+    "courseAliases": [
+      "大英",
+      "daying",
+      "dy",
+      "College English"
+    ],
+    "type": "课程课件",
+    "keywords": [
+      "期末",
+      "课程课件",
+      "课件栏目测试"
+    ],
+    "summary": "以通用复习清单演示课件栏目。文件不含授课内容。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]大学英语_2024_课程课件.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "computer-networks-2024-review",
+    "title": "[示例] 计算机网络 2024 年复习清单",
+    "courses": [
+      "computer-networks"
+    ],
+    "courseAliases": [
+      "计网",
+      "网络",
+      "jiwang",
+      "jw",
+      "Computer Networks"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]计算机网络_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "computer-networks-2025-practice",
+    "title": "[示例] 计算机网络 2025 年基础练习与参考答案",
+    "courses": [
+      "computer-networks"
+    ],
+    "courseAliases": [
+      "计网",
+      "网络",
+      "jiwang",
+      "jw",
+      "Computer Networks"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]计算机网络_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "computer-networks-2023-concepts",
+    "title": "[示例] 计算机网络 2023 年知识点梳理图",
+    "courses": [
+      "computer-networks"
+    ],
+    "courseAliases": [
+      "计网",
+      "网络",
+      "jiwang",
+      "jw",
+      "Computer Networks"
+    ],
+    "type": "知识点总结",
+    "keywords": [
+      "期末",
+      "知识点总结",
+      "知识点梳理图"
+    ],
+    "summary": "用定义、适用条件和例题梳理概念的通用示意图。课程和年份仅用于检索演示。",
+    "format": "svg",
+    "publicFilename": "[示例]计算机网络_2023_知识点总结.svg",
+    "examYear": 2023,
+    "sha256": "a51f9c04b3800cbe5387d2d9487ec0438335583807704a32fc35bdd6561ee7a0",
+    "sizeBytes": 1221,
+    "storageKey": "sample-files/concepts.svg",
+    "downloadPath": "/sample-files/concepts.svg",
+    "previewable": true,
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "computer-organization-2024-review",
+    "title": "[示例] 计算机组成原理 2024 年复习清单",
+    "courses": [
+      "computer-organization"
+    ],
+    "courseAliases": [
+      "计组",
+      "组成原理",
+      "jizu",
+      "jz",
+      "Computer Organization"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]计算机组成原理_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "computer-organization-2025-practice",
+    "title": "[示例] 计算机组成原理 2025 年基础练习与参考答案",
+    "courses": [
+      "computer-organization"
+    ],
+    "courseAliases": [
+      "计组",
+      "组成原理",
+      "jizu",
+      "jz",
+      "Computer Organization"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]计算机组成原理_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "computer-organization-2025-notes",
+    "title": "[示例] 计算机组成原理 2025 年复习笔记模板",
+    "courses": [
+      "computer-organization"
+    ],
+    "courseAliases": [
+      "计组",
+      "组成原理",
+      "jizu",
+      "jz",
+      "Computer Organization"
+    ],
+    "type": "课程笔记",
+    "keywords": [
+      "期末",
+      "课程笔记",
+      "复习笔记模板"
+    ],
+    "summary": "可自行填写的 Markdown 笔记，含错题记录表。课程和年份仅用于检索演示。",
+    "format": "md",
+    "publicFilename": "[示例]计算机组成原理_2025_课程笔记.md",
+    "examYear": 2025,
+    "sha256": "33ebfba1a623c1c4e8517d4a26eeff47ab39c800c02acb08bb2af0581345a4c8",
+    "sizeBytes": 421,
+    "storageKey": "sample-files/notes.md",
+    "downloadPath": "/sample-files/notes.md",
+    "previewable": false,
+    "createdAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "data-structures-2024-review",
+    "title": "[示例] 数据结构 2024 年复习清单",
+    "courses": [
+      "data-structures"
+    ],
+    "courseAliases": [
+      "数构",
+      "Data Structures"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]数据结构_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-17",
+    "updatedAt": "2026-12-17",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "data-structures-2025-practice",
+    "title": "[示例] 数据结构 2025 年基础练习与参考答案",
+    "courses": [
+      "data-structures"
+    ],
+    "courseAliases": [
+      "数构",
+      "Data Structures"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]数据结构_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "data-structures-2024-study-kit",
+    "title": "[示例] 数据结构 2024 年复习工具包",
+    "courses": [
+      "data-structures"
+    ],
+    "courseAliases": [
+      "数构",
+      "Data Structures"
+    ],
+    "type": "其他资料",
+    "keywords": [
+      "期末",
+      "其他资料",
+      "复习工具包"
+    ],
+    "summary": "包含笔记模板和知识点梳理图的压缩包。课程和年份仅用于检索演示。",
+    "format": "zip",
+    "publicFilename": "[示例]数据结构_2024_其他资料.zip",
+    "examYear": 2024,
+    "sha256": "97723e7ae2bf36487536a8896067d1bca953a5437482023cd1ab91f30aea1b5c",
+    "sizeBytes": 1162,
+    "storageKey": "sample-files/study-kit.zip",
+    "downloadPath": "/sample-files/study-kit.zip",
+    "previewable": false,
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "operating-systems-2024-review",
+    "title": "[示例] 操作系统 2024 年复习清单",
+    "courses": [
+      "operating-systems"
+    ],
+    "courseAliases": [
+      "OS",
+      "Operating Systems"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]操作系统_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "operating-systems-2025-practice",
+    "title": "[示例] 操作系统 2025 年基础练习与参考答案",
+    "courses": [
+      "operating-systems"
+    ],
+    "courseAliases": [
+      "OS",
+      "Operating Systems"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]操作系统_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-08",
+    "updatedAt": "2026-12-08",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "operating-systems-2023-practice-demo",
+    "title": "[示例] 操作系统 2023 年试卷栏目测试",
+    "courses": [
+      "operating-systems"
+    ],
+    "courseAliases": [
+      "OS",
+      "Operating Systems"
+    ],
+    "type": "历年公开试卷",
+    "keywords": [
+      "期末",
+      "历年公开试卷",
+      "试卷栏目测试"
+    ],
+    "summary": "通用练习与解答，用于演示试卷栏目。文件不含真实试题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]操作系统_2023_历年公开试卷.pdf",
+    "examYear": 2023,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-06",
+    "updatedAt": "2026-12-06",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "databases-2024-review",
+    "title": "[示例] 数据库原理 2024 年复习清单",
+    "courses": [
+      "databases"
+    ],
+    "courseAliases": [
+      "数据库",
+      "数据库系统",
+      "DB",
+      "Database Systems"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]数据库原理_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "databases-2025-practice",
+    "title": "[示例] 数据库原理 2025 年基础练习与参考答案",
+    "courses": [
+      "databases"
+    ],
+    "courseAliases": [
+      "数据库",
+      "数据库系统",
+      "DB",
+      "Database Systems"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]数据库原理_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "databases-2024-review-demo",
+    "title": "[示例] 数据库原理 2024 年课件栏目测试",
+    "courses": [
+      "databases"
+    ],
+    "courseAliases": [
+      "数据库",
+      "数据库系统",
+      "DB",
+      "Database Systems"
+    ],
+    "type": "课程课件",
+    "keywords": [
+      "期末",
+      "课程课件",
+      "课件栏目测试"
+    ],
+    "summary": "以通用复习清单演示课件栏目。文件不含授课内容。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]数据库原理_2024_课程课件.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-19",
+    "updatedAt": "2026-12-19",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "analog-electronics-2024-review",
+    "title": "[示例] 模拟电子技术 2024 年复习清单",
+    "courses": [
+      "analog-electronics"
+    ],
+    "courseAliases": [
+      "模电",
+      "模拟电路",
+      "modian",
+      "md",
+      "Analog Electronics"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]模拟电子技术_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "analog-electronics-2025-practice",
+    "title": "[示例] 模拟电子技术 2025 年基础练习与参考答案",
+    "courses": [
+      "analog-electronics"
+    ],
+    "courseAliases": [
+      "模电",
+      "模拟电路",
+      "modian",
+      "md",
+      "Analog Electronics"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]模拟电子技术_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "analog-electronics-2023-concepts",
+    "title": "[示例] 模拟电子技术 2023 年知识点梳理图",
+    "courses": [
+      "analog-electronics"
+    ],
+    "courseAliases": [
+      "模电",
+      "模拟电路",
+      "modian",
+      "md",
+      "Analog Electronics"
+    ],
+    "type": "知识点总结",
+    "keywords": [
+      "期末",
+      "知识点总结",
+      "知识点梳理图"
+    ],
+    "summary": "用定义、适用条件和例题梳理概念的通用示意图。课程和年份仅用于检索演示。",
+    "format": "svg",
+    "publicFilename": "[示例]模拟电子技术_2023_知识点总结.svg",
+    "examYear": 2023,
+    "sha256": "a51f9c04b3800cbe5387d2d9487ec0438335583807704a32fc35bdd6561ee7a0",
+    "sizeBytes": 1221,
+    "storageKey": "sample-files/concepts.svg",
+    "downloadPath": "/sample-files/concepts.svg",
+    "previewable": true,
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "digital-electronics-2024-review",
+    "title": "[示例] 数字电子技术 2024 年复习清单",
+    "courses": [
+      "digital-electronics"
+    ],
+    "courseAliases": [
+      "数电",
+      "数字电路",
+      "shudian",
+      "sd",
+      "Digital Electronics"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]数字电子技术_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "digital-electronics-2025-practice",
+    "title": "[示例] 数字电子技术 2025 年基础练习与参考答案",
+    "courses": [
+      "digital-electronics"
+    ],
+    "courseAliases": [
+      "数电",
+      "数字电路",
+      "shudian",
+      "sd",
+      "Digital Electronics"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]数字电子技术_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "digital-electronics-2025-notes",
+    "title": "[示例] 数字电子技术 2025 年复习笔记模板",
+    "courses": [
+      "digital-electronics"
+    ],
+    "courseAliases": [
+      "数电",
+      "数字电路",
+      "shudian",
+      "sd",
+      "Digital Electronics"
+    ],
+    "type": "课程笔记",
+    "keywords": [
+      "期末",
+      "课程笔记",
+      "复习笔记模板"
+    ],
+    "summary": "可自行填写的 Markdown 笔记，含错题记录表。课程和年份仅用于检索演示。",
+    "format": "md",
+    "publicFilename": "[示例]数字电子技术_2025_课程笔记.md",
+    "examYear": 2025,
+    "sha256": "33ebfba1a623c1c4e8517d4a26eeff47ab39c800c02acb08bb2af0581345a4c8",
+    "sizeBytes": 421,
+    "storageKey": "sample-files/notes.md",
+    "downloadPath": "/sample-files/notes.md",
+    "previewable": false,
+    "createdAt": "2026-12-05",
+    "updatedAt": "2026-12-05",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "communications-2024-review",
+    "title": "[示例] 通信原理 2024 年复习清单",
+    "courses": [
+      "communications"
+    ],
+    "courseAliases": [
+      "通原",
+      "tongyuan",
+      "ty",
+      "Principles of Communication"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]通信原理_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "communications-2025-practice",
+    "title": "[示例] 通信原理 2025 年基础练习与参考答案",
+    "courses": [
+      "communications"
+    ],
+    "courseAliases": [
+      "通原",
+      "tongyuan",
+      "ty",
+      "Principles of Communication"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]通信原理_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "communications-2024-study-kit",
+    "title": "[示例] 通信原理 2024 年复习工具包",
+    "courses": [
+      "communications"
+    ],
+    "courseAliases": [
+      "通原",
+      "tongyuan",
+      "ty",
+      "Principles of Communication"
+    ],
+    "type": "其他资料",
+    "keywords": [
+      "期末",
+      "其他资料",
+      "复习工具包"
+    ],
+    "summary": "包含笔记模板和知识点梳理图的压缩包。课程和年份仅用于检索演示。",
+    "format": "zip",
+    "publicFilename": "[示例]通信原理_2024_其他资料.zip",
+    "examYear": 2024,
+    "sha256": "97723e7ae2bf36487536a8896067d1bca953a5437482023cd1ab91f30aea1b5c",
+    "sizeBytes": 1162,
+    "storageKey": "sample-files/study-kit.zip",
+    "downloadPath": "/sample-files/study-kit.zip",
+    "previewable": false,
+    "createdAt": "2026-12-18",
+    "updatedAt": "2026-12-18",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "signals-and-systems-2024-review",
+    "title": "[示例] 信号与系统 2024 年复习清单",
+    "courses": [
+      "signals-and-systems"
+    ],
+    "courseAliases": [
+      "信号",
+      "信系",
+      "Signals and Systems"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]信号与系统_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "signals-and-systems-2025-practice",
+    "title": "[示例] 信号与系统 2025 年基础练习与参考答案",
+    "courses": [
+      "signals-and-systems"
+    ],
+    "courseAliases": [
+      "信号",
+      "信系",
+      "Signals and Systems"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]信号与系统_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "signals-and-systems-2023-practice-demo",
+    "title": "[示例] 信号与系统 2023 年试卷栏目测试",
+    "courses": [
+      "signals-and-systems"
+    ],
+    "courseAliases": [
+      "信号",
+      "信系",
+      "Signals and Systems"
+    ],
+    "type": "历年公开试卷",
+    "keywords": [
+      "期末",
+      "历年公开试卷",
+      "试卷栏目测试"
+    ],
+    "summary": "通用练习与解答，用于演示试卷栏目。文件不含真实试题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]信号与系统_2023_历年公开试卷.pdf",
+    "examYear": 2023,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "dsp-2024-review",
+    "title": "[示例] 数字信号处理 2024 年复习清单",
+    "courses": [
+      "dsp"
+    ],
+    "courseAliases": [
+      "DSP",
+      "Digital Signal Processing"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]数字信号处理_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-08",
+    "updatedAt": "2026-12-08",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "dsp-2025-practice",
+    "title": "[示例] 数字信号处理 2025 年基础练习与参考答案",
+    "courses": [
+      "dsp"
+    ],
+    "courseAliases": [
+      "DSP",
+      "Digital Signal Processing"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]数字信号处理_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-06",
+    "updatedAt": "2026-12-06",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "dsp-2024-review-demo",
+    "title": "[示例] 数字信号处理 2024 年课件栏目测试",
+    "courses": [
+      "dsp"
+    ],
+    "courseAliases": [
+      "DSP",
+      "Digital Signal Processing"
+    ],
+    "type": "课程课件",
+    "keywords": [
+      "期末",
+      "课程课件",
+      "课件栏目测试"
+    ],
+    "summary": "以通用复习清单演示课件栏目。文件不含授课内容。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]数字信号处理_2024_课程课件.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-04",
+    "updatedAt": "2026-12-04",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "circuits-2024-review",
+    "title": "[示例] 电路分析 2024 年复习清单",
+    "courses": [
+      "circuits"
+    ],
+    "courseAliases": [
+      "电路",
+      "电路分析基础",
+      "Circuit Analysis"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]电路分析_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "circuits-2025-practice",
+    "title": "[示例] 电路分析 2025 年基础练习与参考答案",
+    "courses": [
+      "circuits"
+    ],
+    "courseAliases": [
+      "电路",
+      "电路分析基础",
+      "Circuit Analysis"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]电路分析_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-19",
+    "updatedAt": "2026-12-19",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "circuits-2023-concepts",
+    "title": "[示例] 电路分析 2023 年知识点梳理图",
+    "courses": [
+      "circuits"
+    ],
+    "courseAliases": [
+      "电路",
+      "电路分析基础",
+      "Circuit Analysis"
+    ],
+    "type": "知识点总结",
+    "keywords": [
+      "期末",
+      "知识点总结",
+      "知识点梳理图"
+    ],
+    "summary": "用定义、适用条件和例题梳理概念的通用示意图。课程和年份仅用于检索演示。",
+    "format": "svg",
+    "publicFilename": "[示例]电路分析_2023_知识点总结.svg",
+    "examYear": 2023,
+    "sha256": "a51f9c04b3800cbe5387d2d9487ec0438335583807704a32fc35bdd6561ee7a0",
+    "sizeBytes": 1221,
+    "storageKey": "sample-files/concepts.svg",
+    "downloadPath": "/sample-files/concepts.svg",
+    "previewable": true,
+    "createdAt": "2026-12-17",
+    "updatedAt": "2026-12-17",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "engineering-drawing-2024-review",
+    "title": "[示例] 工程制图 2024 年复习清单",
+    "courses": [
+      "engineering-drawing"
+    ],
+    "courseAliases": [
+      "工图",
+      "Engineering Drawing"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]工程制图_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "engineering-drawing-2025-practice",
+    "title": "[示例] 工程制图 2025 年基础练习与参考答案",
+    "courses": [
+      "engineering-drawing"
+    ],
+    "courseAliases": [
+      "工图",
+      "Engineering Drawing"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]工程制图_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "engineering-drawing-2025-notes",
+    "title": "[示例] 工程制图 2025 年复习笔记模板",
+    "courses": [
+      "engineering-drawing"
+    ],
+    "courseAliases": [
+      "工图",
+      "Engineering Drawing"
+    ],
+    "type": "课程笔记",
+    "keywords": [
+      "期末",
+      "课程笔记",
+      "复习笔记模板"
+    ],
+    "summary": "可自行填写的 Markdown 笔记，含错题记录表。课程和年份仅用于检索演示。",
+    "format": "md",
+    "publicFilename": "[示例]工程制图_2025_课程笔记.md",
+    "examYear": 2025,
+    "sha256": "33ebfba1a623c1c4e8517d4a26eeff47ab39c800c02acb08bb2af0581345a4c8",
+    "sizeBytes": 421,
+    "storageKey": "sample-files/notes.md",
+    "downloadPath": "/sample-files/notes.md",
+    "previewable": false,
+    "createdAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "economics-2024-review",
+    "title": "[示例] 经济学原理 2024 年复习清单",
+    "courses": [
+      "economics"
+    ],
+    "courseAliases": [
+      "经济学",
+      "Economics"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]经济学原理_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "economics-2025-practice",
+    "title": "[示例] 经济学原理 2025 年基础练习与参考答案",
+    "courses": [
+      "economics"
+    ],
+    "courseAliases": [
+      "经济学",
+      "Economics"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]经济学原理_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-05",
+    "updatedAt": "2026-12-05",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "economics-2024-study-kit",
+    "title": "[示例] 经济学原理 2024 年复习工具包",
+    "courses": [
+      "economics"
+    ],
+    "courseAliases": [
+      "经济学",
+      "Economics"
+    ],
+    "type": "其他资料",
+    "keywords": [
+      "期末",
+      "其他资料",
+      "复习工具包"
+    ],
+    "summary": "包含笔记模板和知识点梳理图的压缩包。课程和年份仅用于检索演示。",
+    "format": "zip",
+    "publicFilename": "[示例]经济学原理_2024_其他资料.zip",
+    "examYear": 2024,
+    "sha256": "97723e7ae2bf36487536a8896067d1bca953a5437482023cd1ab91f30aea1b5c",
+    "sizeBytes": 1162,
+    "storageKey": "sample-files/study-kit.zip",
+    "downloadPath": "/sample-files/study-kit.zip",
+    "previewable": false,
+    "createdAt": "2026-12-03",
+    "updatedAt": "2026-12-03",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "management-2024-review",
+    "title": "[示例] 管理学 2024 年复习清单",
+    "courses": [
+      "management"
+    ],
+    "courseAliases": [
+      "管理学原理",
+      "Management"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]管理学_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "management-2025-practice",
+    "title": "[示例] 管理学 2025 年基础练习与参考答案",
+    "courses": [
+      "management"
+    ],
+    "courseAliases": [
+      "管理学原理",
+      "Management"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]管理学_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-18",
+    "updatedAt": "2026-12-18",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "management-2023-practice-demo",
+    "title": "[示例] 管理学 2023 年试卷栏目测试",
+    "courses": [
+      "management"
+    ],
+    "courseAliases": [
+      "管理学原理",
+      "Management"
+    ],
+    "type": "历年公开试卷",
+    "keywords": [
+      "期末",
+      "历年公开试卷",
+      "试卷栏目测试"
+    ],
+    "summary": "通用练习与解答，用于演示试卷栏目。文件不含真实试题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]管理学_2023_历年公开试卷.pdf",
+    "examYear": 2023,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "accounting-2024-review",
+    "title": "[示例] 基础会计 2024 年复习清单",
+    "courses": [
+      "accounting"
+    ],
+    "courseAliases": [
+      "会计学",
+      "会计",
+      "Accounting"
+    ],
+    "type": "复习重点",
+    "keywords": [
+      "期末",
+      "复习重点",
+      "复习清单"
+    ],
+    "summary": "通用期末复习清单，介绍如何梳理范围、检查理解和回看错题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]基础会计_2024_复习重点.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "accounting-2025-practice",
+    "title": "[示例] 基础会计 2025 年基础练习与参考答案",
+    "courses": [
+      "accounting"
+    ],
+    "courseAliases": [
+      "会计学",
+      "会计",
+      "Accounting"
+    ],
+    "type": "习题及答案",
+    "keywords": [
+      "期末",
+      "习题及答案",
+      "基础练习与参考答案"
+    ],
+    "summary": "一道关于正确率的通用练习，附计算步骤和延伸问题。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]基础会计_2025_习题及答案.pdf",
+    "examYear": 2025,
+    "sha256": "31bd72cc221b075f35823a9f49532b969032db4588e707bc5d382bf8e8f1ec7d",
+    "sizeBytes": 130723,
+    "storageKey": "sample-files/practice.pdf",
+    "downloadPath": "/sample-files/practice.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  },
+  {
+    "id": "accounting-2024-review-demo",
+    "title": "[示例] 基础会计 2024 年课件栏目测试",
+    "courses": [
+      "accounting"
+    ],
+    "courseAliases": [
+      "会计学",
+      "会计",
+      "Accounting"
+    ],
+    "type": "课程课件",
+    "keywords": [
+      "期末",
+      "课程课件",
+      "课件栏目测试"
+    ],
+    "summary": "以通用复习清单演示课件栏目。文件不含授课内容。课程和年份仅用于检索演示。",
+    "format": "pdf",
+    "publicFilename": "[示例]基础会计_2024_课程课件.pdf",
+    "examYear": 2024,
+    "sha256": "78791800700633d9dc13495e52f46edbbfb1789160502ea14e423320dd4bb440",
+    "sizeBytes": 148794,
+    "storageKey": "sample-files/review.pdf",
+    "downloadPath": "/sample-files/review.pdf",
+    "previewable": true,
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "version": 1,
+    "source": "本站原创演示文件",
+    "author": "邮你复习",
+    "licenseStatus": "sample-demo",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": true
+  }
+]

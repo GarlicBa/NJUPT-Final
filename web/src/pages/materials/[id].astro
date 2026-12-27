@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro'
+import Favorite from '../../components/Favorite.astro'
+import Preview from '../../components/Preview.astro'
+import { courses, materials, canPreview, size } from '../../lib/catalog'
+import { url, courseUrl, issues } from '../../lib/paths'
+export function getStaticPaths() {
+  return materials.map(m => ({ params: { id: m.id }, props: { m } }))
+}
+const { m } = Astro.props
+const subjects = courses.filter(c => m.courses.includes(c.slug))
+const file = url(m.downloadPath)
+const feedback = issues + '?title=' + encodeURIComponent('资料反馈 · ' + m.title) + '&body=' + encodeURIComponent('资料编号 ' + m.id + '\n请描述问题，勿公开个人信息。')
+---
+<Base title={m.title} description={m.summary}>
+  <div class="crumbs"><a href={url()}>首页</a> / <a href={courseUrl(subjects[0].slug)}>{subjects[0].name}</a> / 资料详情</div>
+  <h1>{m.title}</h1>
+  <p>{m.summary}</p>
+  <div class="actions">
+    {canPreview(m) && <button data-preview={file} data-title={m.title} data-format={m.format}>展开预览</button>}
+    <a class="primary" href={file} download={m.publicFilename ?? true}>下载文件</a>
+    <Favorite kind="materials" id={m.id}/>
+    <button id="copy">复制分享链接</button>
+    <a href={feedback}>错误反馈 ↗</a>
+  </div>
+  <p role="status" id="copy-status"></p>
+  <dl>
+    <dt>所属课程</dt><dd>{subjects.map(c => <a href={courseUrl(c.slug)}>{c.name} </a>)}</dd>
+    <dt>资料类型</dt><dd>{m.type}</dd>
+    <dt>年份</dt><dd>{m.examYear ?? '未注明'}</dd>
+    <dt>文件名</dt><dd>{m.publicFilename ?? m.title}</dd>
+    <dt>格式与大小</dt><dd>{m.format.toUpperCase()} · {size(m.sizeBytes)}</dd>
+    <dt>更新时间</dt><dd>{m.updatedAt}</dd>
+    <dt>来源与作者</dt><dd>{[m.source, m.author].filter(Boolean).join(' · ')}</dd>
+    <dt>SHA-256</dt><dd><code>{m.sha256}</code></dd>
+  </dl>
+  <Preview/>
+</Base>
+<script>
+  document.getElementById('copy')!.onclick = async () => {
+    const message = document.getElementById('copy-status')!
+    try {
+      await navigator.clipboard.writeText(location.href)
+      message.textContent = '分享链接已复制。'
+    } catch {
+      message.textContent = '请手动复制链接 ' + location.href
+    }
+  }
+</script>

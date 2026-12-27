@@ -1,0 +1,25 @@
+<dialog aria-labelledby="preview-title">
+  <div class="dialog-bar"><strong id="preview-title"></strong><button>关闭预览</button></div>
+  <div id="viewer"></div>
+  <a target="_blank" rel="noopener">无法显示？在新窗口打开文件 ↗</a>
+</dialog>
+<script>
+  const dialog = document.querySelector('dialog')!
+  const viewer = dialog.querySelector('#viewer')!
+  const title = dialog.querySelector('strong')!
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-preview]')) {
+    button.onclick = () => {
+      const { preview, format, title: label } = button.dataset
+      const file = document.createElement(format === 'pdf' ? 'iframe' : 'img')
+      file.title = label!
+      if (file instanceof HTMLImageElement) file.alt = label!
+      file.src = preview!
+      title.textContent = label!
+      dialog.querySelector('a')!.href = preview!
+      viewer.replaceChildren(file)
+      dialog.showModal()
+    }
+  }
+  dialog.querySelector('button')!.onclick = () => dialog.close()
+  dialog.onclose = () => viewer.replaceChildren()
+</script>
