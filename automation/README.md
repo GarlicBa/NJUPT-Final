@@ -1,0 +1,42 @@
+# 邮你复习 · 本地资料管理
+
+在仓库的 `automation/` 下运行，支持 macOS / Linux。默认使用仓库里的 `data/inbox`、`data/private`、`data/public`、`data/storage`、`README.md` 和 `CHANGELOG.md`。CLI 不会推送 Git、同步前端或发布到线上。
+
+## 一次审批和发布
+
+将待审文件放入收件目录，也可以按课程建子目录。文件名宜含课程、资料类型、年份和主题，例如 `[示例]线代_矩阵_笔记_v2.md`。使用 `[示例]` 前缀标记演示资料。
+
+```sh
+uv sync --python 3.12
+uv run njupt-final scan --inbox ../data/inbox
+uv run njupt-final batch list
+uv run njupt-final batch show <batch_id>
+uv run njupt-final batch modify <batch_id> --exclude-format zip
+uv run njupt-final batch modify <batch_id> --only-course linear-algebra
+uv run njupt-final batch modify <batch_id> --exclude-item <item_id>
+uv run njupt-final batch modify <batch_id> --reclassify <item_id> --course linear-algebra --type 课程笔记 --title 线性代数矩阵笔记
+uv run njupt-final batch approve <batch_id> --admin GarlicBa
+uv run njupt-final publish <batch_id> --dry-run
+uv run njupt-final publish <batch_id>
+uv run njupt-final rollback <batch_id>
+```
+
+- 修改命令按需使用，排除条件累积生效。每次修改都撤销审批。要重新选择已排除文件，先用 `batch cancel <batch_id>` 取消未发布批次再扫描。
+- 每条命令末尾都可传同一个 `--state-dir <目录>`。`scan` 和 `publish` 支持 `--public-dir`。`publish` 默认沿用扫描时的公开目录，独立测试时还应指定 `--storage-dir`、`--readme` 和 `--changelog`。回滚使用私有备份里的原始绝对路径。
+- 中断扫描后重复原命令即可复用已完成文件的检查点。每次完整扫描会创建独立批次。尚未取消的待审、已批准批次会占用可发布文件的哈希，防止重复提交。
+- 阈值默认 0.7，可用 `scan --threshold` 调整。课程或类型不明、疑似指令、Office 文件须人工复核。程序、危险压缩包、解析失败等受限文件须先换成安全格式。`needs_review` 不会进入发布清单。
+- 同课程、类型、年份和规范化主题的修订版共用资料 ID。历史版本保留哈希、大小、日期及版本号。不同主题请在文件名中区分，审批前核查 `version_update`。同批次按相对路径排序处理。
+- 仅在本地可信账户下操作并限制私有目录权限。`--admin GarlicBa` 只校验管理员声明，依赖本机权限控制身份。批准即确认具备贡献者公开授权且文件经过隐私及安全检查。程序从白名单生成元数据，上传文件保留原始字节，管理员须检查正文、附件名称和文档属性。扫描器无法替代恶意软件检测或版权审核。
+- 正式发布前检查原文件哈希、清单和 Schema，备份六个目标文件，再上传并校验对象。失败时尝试恢复。强制中断后，若批次停留在 `publishing` 或 `rolling_back`，执行 `rollback`。应按发布逆序回滚，目标文件的额外改动会阻止覆盖。
+
+## 本地存储及扩展
+
+本地对象位于 `data/storage/materials/`。可通过 `NJUPT_LOCAL_STORAGE_DIR` 调整存储目录，`NJUPT_PUBLIC_BASE_URL` 指定站内路径（默认 `/files`）或 HTTPS 下载域名。前端会自行补上 `/NJUPT-Final/`。本地存储不会启动 HTTP 服务，需要另行配置静态文件映射才能从网页下载。
+
+仅显式设置 `NJUPT_STORAGE_BACKEND=r2` 才选择 R2。`--dry-run` 完全离线。真实连接需另外安装 `uv sync --extra r2` 并在环境中注入 `R2_BUCKET_NAME`、`R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`、`R2_PUBLIC_BASE_URL` 和 `R2_ACCOUNT_ID` 或 `R2_ENDPOINT_URL`。程序不加载 `.env`。真实部署前须单独确认凭证、授权和下载域名。
+
+QQ 适配器始终禁用。OCR 默认为空实现，LLM 和镜像仅保留接口，未接入外部服务。
+
+## 验证
+
+使用 `uv run --python 3.12 pytest -v` 和 `uv run ruff check`。文件测试在 pytest 临时目录中运行，R2 测试使用内存模拟。
