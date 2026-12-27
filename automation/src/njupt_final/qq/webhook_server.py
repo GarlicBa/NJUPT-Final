@@ -37,25 +37,60 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", "0")
         self.end_headers()
 
+    def _read_body(self, limit=1024 * 1024):
+        te = self.headers.get_all("Transfer-Encoding", [])
+        lengths = self.headers.get_all("Content-Length", [])
+        if te:
+            if len(te) != 1 or te[0].strip().lower() != "chunked" or lengths:
+                return None, 400
+            chunks = []
+            total = 0
+            while True:
+                line = self.rfile.readline(64)
+                if not line or not line.endswith(b"\n"):
+                    return None, 400
+                size_hex = line.split(b";", 1)[0].strip()
+                if not re.fullmatch(rb"[0-9a-fA-F]{1,8}", size_hex):
+                    return None, 400
+                chunk_len = int(size_hex, 16)
+                if chunk_len == 0:
+                    while True:
+                        trailer = self.rfile.readline(1024)
+                        if trailer in (b"", b"\r\n", b"\n"):
+                            break
+                    break
+                total += chunk_len
+                if total > limit:
+                    return None, 413
+                data = self.rfile.read(chunk_len)
+                if len(data) != chunk_len:
+                    return None, 400
+                crlf = self.rfile.read(2)
+                if crlf != b"\r\n":
+                    return None, 400
+                chunks.append(data)
+            return b"".join(chunks), 200
+        if len(lengths) != 1 or not re.fullmatch("[0-9]{1,9}", lengths[0]):
+            return None, 400
+        size = int(lengths[0])
+        if size > limit:
+            return None, 413
+        raw = self.rfile.read(size)
+        if len(raw) != size:
+            return None, 400
+        return raw, 200
+
     def do_POST(self):
         state = self.server.bridge.state
         signatures = self.headers.get_all("X-Signature", [])
         if len(signatures) != 1 or not re.fullmatch(r"sha1=[0-9a-fA-F]{40}", signatures[0]):
             security_log(state, "invalid_signature" if signatures else "missing_signature")
             return self.respond(403)
-        lengths = self.headers.get_all("Content-Length", [])
-        if (
-            "Transfer-Encoding" in self.headers
-            or len(lengths) != 1
-            or not re.fullmatch("[0-9]{1,9}", lengths[0])
-        ):
-            return self.respond(400)
-        size = int(lengths[0])
-        if size > 1024 * 1024:
-            return self.respond(413)
-        raw = self.rfile.read(size)
+        raw, status = self._read_body()
+        if raw is None:
+            return self.respond(status)
         expected = hmac.digest(self.server.secret, raw, "sha1")
-        if len(raw) != size or not hmac.compare_digest(expected, bytes.fromhex(signatures[0][5:])):
+        if not hmac.compare_digest(expected, bytes.fromhex(signatures[0][5:])):
             security_log(state, "invalid_signature")
             return self.respond(403)
         try:
