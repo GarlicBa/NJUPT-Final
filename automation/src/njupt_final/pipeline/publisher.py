@@ -8,30 +8,42 @@ from .. import readme_sync
 from ..files import atomic_write, disjoint, encode, now, read_json, sha256
 from ..models import NAMES, projected, public_index, read_public
 from ..sources import LocalInboxAdapter
-from ..storage import CloudflareR2Storage, LocalFileStorage, StorageBackend
+from ..storage import StorageBackend, create_storage_from_env
+from ..storage.huggingface import HF_ORIGIN
 from .batch import save, selected, signature
 
 
 def backend(config, dry_run=False) -> StorageBackend:
-    if config["kind"] == "local":
-        return LocalFileStorage(config["root"], os.getenv("NJUPT_PUBLIC_BASE_URL") or "/files")
-    if config["kind"] == "r2":
-        if config["bucket"] != os.getenv("R2_BUCKET_NAME") or config["endpoint"] != (
-            os.getenv("R2_ENDPOINT_URL") or os.getenv("R2_ACCOUNT_ID")
-        ):
-            raise ValueError("R2 配置与原备份不符")
-        return CloudflareR2Storage(dry_run=dry_run)
-    raise ValueError("未知存储后端")
+    kind = config["kind"]
+    if kind != "local" and config != storage_config(None, kind):
+        raise ValueError(f"{kind} 存储配置与原备份不符，拒绝操作")
+    return create_storage_from_env(kind, storage_dir=config.get("root"), dry_run=dry_run)
 
 
-def storage_config(storage):
-    if os.getenv("NJUPT_STORAGE_BACKEND", "local") == "r2":
+def storage_config(storage, kind=None):
+    # Persist only the write target. Credentials and download mirrors may rotate.
+    kind = kind or os.getenv("NJUPT_STORAGE_BACKEND") or "local"
+    if kind == "github-releases":
         return {
-            "kind": "r2",
+            "kind": kind,
+            "repo": os.getenv("GITHUB_REPO"),
+            "tag": os.getenv("GITHUB_RELEASE_TAG") or "materials-public",
+        }
+    if kind == "hf-dataset":
+        return {
+            "kind": kind,
+            "repo": os.getenv("HF_DATASET_REPO"),
+            "endpoint": (os.getenv("HF_API_BASE_URL") or HF_ORIGIN).rstrip("/"),
+        }
+    if kind == "r2":
+        return {
+            "kind": kind,
             "bucket": os.getenv("R2_BUCKET_NAME"),
             "endpoint": os.getenv("R2_ENDPOINT_URL") or os.getenv("R2_ACCOUNT_ID"),
         }
-    return {"kind": os.getenv("NJUPT_STORAGE_BACKEND", "local"), "root": str(storage.resolve())}
+    if kind == "local":
+        return {"kind": kind, "root": str(storage.resolve())}
+    raise ValueError("未知存储后端")
 
 
 def material(item, course, previous, date, key, url):
@@ -176,7 +188,9 @@ def restore(folder, journal, store, *, partial=False):
         store.delete(key)
 
 
-def publish(state, batch, public, readme, changelog, storage, dry_run=False):
+def publish(
+    state, batch, public, readme, changelog, storage, dry_run=False, *, storage_backend=None
+):
     if batch["status"] == "published":
         raise ValueError("已发布，拒绝重复执行")
     if batch["status"] != "approved" or batch.get("approval") != signature(batch):
@@ -184,7 +198,7 @@ def publish(state, batch, public, readme, changelog, storage, dry_run=False):
     disjoint(state, public, readme, changelog, storage, Path(batch["inbox"]))
     if readme.is_symlink() or changelog.is_symlink():
         raise ValueError("文档禁止使用符号链接")
-    config = storage_config(storage)
+    config = storage_config(storage, storage_backend)
     store = backend(config, dry_run)
     outputs, uploads = prepare(batch, public, readme, changelog, store)
     print(f"拟上传并校验 {len(uploads)} 个新对象，复用 {len(selected(batch)) - len(uploads)} 个。")

@@ -8,9 +8,13 @@ import time
 from contextlib import closing
 from pathlib import Path
 from typing import Protocol
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import quote, urlsplit
 
-from ..files import sha256, temporary_file
+from ..files import ROOT, sha256, temporary_file
+from ._http import PublicHTTPStorage, public_key
+from ._keys import _object_key, _url_base, safe_key
+from .github import GitHubReleasesStorage
+from .huggingface import HuggingFaceDatasetStorage
 
 
 class StorageBackend(Protocol):
@@ -19,12 +23,6 @@ class StorageBackend(Protocol):
     def verify(self, key: str, expected_sha256: str) -> bool: ...
     def delete(self, key: str) -> None: ...
     def public_url(self, key: str) -> str: ...
-
-
-def safe_key(key: str) -> str:
-    if not re.fullmatch(r"[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(?:/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)*", key):
-        raise ValueError("非法存储对象路径")
-    return key
 
 
 def base_url(value: str) -> str:
@@ -91,54 +89,6 @@ class LocalFileStorage:
 
     def public_url(self, key):
         return f"{self.base}/{safe_key(key)}"
-
-
-def _url_base(value: str, name: str, *, allow_relative=False) -> str:
-    """Validate an HTTPS origin and normalize an optional, already escaped path."""
-    try:
-        url = urlsplit(value)
-        if not value.isprintable() or value != value.strip() or any(c in value for c in "?#\\"):
-            raise ValueError
-        if allow_relative and value.startswith("/") and not value.startswith("//"):
-            origin = ""
-        else:
-            if url.scheme != "https" or not url.hostname or url.username is not None:
-                raise ValueError
-            host = url.hostname.encode("idna").decode("ascii")
-            if ":" in host:  # urlsplit has validated the IPv6 literal
-                host = f"[{host}]"
-            elif not re.fullmatch(r"[a-zA-Z0-9.-]+", host):
-                raise ValueError
-            if url.port == 0 or url.netloc.endswith(":"):
-                raise ValueError
-            origin = f"https://{host}" + (f":{url.port}" if url.port else "")
-        parts = url.path.rstrip("/").split("/")[1:]
-        parts = [unquote(part, errors="strict") for part in parts]
-        if any(
-            part in {"", ".", ".."} or not part.isprintable() or re.search(r"[/\\%]", part)
-            for part in parts
-        ):
-            raise ValueError
-        return origin + "".join("/" + quote(part) for part in parts)
-    except ValueError as exc:
-        kind = "HTTPS 地址或站内路径" if allow_relative else "HTTPS 地址"
-        raise ValueError(f"{name} 必须是有效{kind}，不能包含凭证、查询或片段") from exc
-
-
-def _object_key(key: str, private: bool = False) -> str:
-    # Legacy simple names are always scoped, never written at the public bucket root.
-    if not private and "/" not in key and key not in {"private", "staging", "materials"}:
-        key = "materials/" + safe_key(key)
-    prefix = "staging/" if private else "materials/"
-    if (
-        not key.startswith(prefix)
-        or any(part in {"", ".", ".."} for part in key.split("/"))
-        or not key.isprintable()
-        or "\\" in key
-        or re.search(r"%[0-9a-fA-F]{2}", key)
-    ):
-        raise ValueError(f"非法存储对象路径，必须使用 {prefix} 前缀和未转义的对象名")
-    return key
 
 
 def _status(exc):
@@ -314,6 +264,8 @@ class MirrorStorage:
 
     def __init__(self, primary: StorageBackend, mirror_base_url: str | None = None):
         self.primary = primary
+        # Keep legacy bare R2/local names without broadening the public HTTP namespace.
+        self._key = public_key if isinstance(primary, PublicHTTPStorage) else _object_key
         self.mirror_base = _url_base(
             mirror_base_url or os.getenv("MIRROR_PUBLIC_BASE_URL", ""), "MIRROR_PUBLIC_BASE_URL"
         )
@@ -324,7 +276,7 @@ class MirrorStorage:
         self.mirror_healthy = mirror
 
     def public_urls(self, key: str) -> tuple[str, str]:
-        key = _object_key(key)
+        key = self._key(key)
         return self.primary.public_url(key), f"{self.mirror_base}/{quote(key)}"
 
     def public_url(self, key):
@@ -336,13 +288,35 @@ class MirrorStorage:
         raise ValueError("主源与备用镜像均不可用，暂停发布")
 
     def put_file(self, local_path, key, expected_sha256):
-        self.primary.put_file(local_path, _object_key(key), expected_sha256)
+        self.primary.put_file(local_path, self._key(key), expected_sha256)
 
     def exists(self, key):
-        return self.primary.exists(_object_key(key))
+        return self.primary.exists(self._key(key))
 
     def verify(self, key, expected_sha256):
-        return self.primary.verify(_object_key(key), expected_sha256)
+        return self.primary.verify(self._key(key), expected_sha256)
 
     def delete(self, key):
-        self.primary.delete(_object_key(key))
+        self.primary.delete(self._key(key))
+
+
+BACKENDS = ("local", "github-releases", "hf-dataset", "r2")
+
+
+def create_storage_from_env(
+    backend: str | None = None, *, storage_dir: Path | None = None, dry_run=False, opener=None
+) -> StorageBackend:
+    """Only the primary writes. A separately synchronized mirror starts untrusted."""
+    kind = backend or os.getenv("NJUPT_STORAGE_BACKEND") or "local"
+    if kind == "local":
+        root = storage_dir or ROOT / (os.getenv("NJUPT_LOCAL_STORAGE_DIR") or "data/storage")
+        store = LocalFileStorage(root, os.getenv("NJUPT_PUBLIC_BASE_URL") or "/files")
+    elif kind == "github-releases":
+        store = GitHubReleasesStorage(dry_run=dry_run, opener=opener)
+    elif kind == "hf-dataset":
+        store = HuggingFaceDatasetStorage(dry_run=dry_run, opener=opener)
+    elif kind == "r2":
+        store = CloudflareR2Storage(dry_run=dry_run)
+    else:
+        raise ValueError("未知存储后端，请选择 " + "、".join(BACKENDS))
+    return MirrorStorage(store) if os.getenv("MIRROR_PUBLIC_BASE_URL") else store

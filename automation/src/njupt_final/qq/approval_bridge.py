@@ -134,6 +134,7 @@ class QQApprovalBridge:
         readme=ROOT / "README.md",
         changelog=ROOT / "CHANGELOG.md",
         storage_dir=ROOT / "data/storage",
+        public_dir=None,
     ):
         self.state = Path(state_dir).resolve()
         self.admin_qq_id = _qq_id(admin_qq_id)
@@ -144,6 +145,7 @@ class QQApprovalBridge:
         self.readme = Path(readme).absolute()
         self.changelog = Path(changelog).absolute()
         self.storage = Path(storage_dir).resolve()
+        self.public = Path(public_dir).resolve() if public_dir is not None else None
         self.state.mkdir(mode=0o700, parents=True, exist_ok=True)
 
     def _report_path(self, manifest):
@@ -260,7 +262,7 @@ class QQApprovalBridge:
         publisher.publish(
             self.state,
             manifest,
-            Path(manifest["public"]),
+            self.public or Path(manifest["public"]),
             self.readme,
             self.changelog,
             self.storage,
