@@ -1,0 +1,413 @@
+[
+  {
+    "slug": "calculus",
+    "name": "高等数学",
+    "category": "公共基础课",
+    "aliases": [
+      "高数",
+      "高数上",
+      "高数下",
+      "高数一",
+      "高数二",
+      "高数1",
+      "高数2",
+      "高等数学一",
+      "高等数学二",
+      "高数A上",
+      "高数A下",
+      "高等数学A上",
+      "高等数学A下"
+    ],
+    "pinyin": "gaodengshuxue",
+    "initials": "gdsx",
+    "description": "主要内容包括函数极限、不定积分、多重积分。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "probability",
+    "name": "概率论与数理统计",
+    "category": "公共基础课",
+    "aliases": [
+      "概统",
+      "概率论",
+      "概率统计"
+    ],
+    "pinyin": "gailvlunyushulitongji",
+    "initials": "gllysltj",
+    "description": "主要内容包括随机变量、概率分布、假设检验。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "physics",
+    "name": "大学物理",
+    "category": "公共基础课",
+    "aliases": [
+      "大物",
+      "大物上",
+      "大物下"
+    ],
+    "pinyin": "daxuewuli",
+    "initials": "dxwl",
+    "description": "主要内容包括牛顿运动定律、刚体转动、热力学第一定律。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "computer-networks",
+    "name": "计算机网络",
+    "category": "计算机类",
+    "aliases": [
+      "计网",
+      "计算机网络原理",
+      "网络技术与应用",
+      "网技"
+    ],
+    "pinyin": "jisuanjiwangluo",
+    "initials": "jsjwl",
+    "description": "主要内容包括子网划分、TCP/IP、路由选择。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "computer-organization",
+    "name": "计算机组成原理",
+    "category": "计算机类",
+    "aliases": [
+      "计组",
+      "计算机组成"
+    ],
+    "pinyin": "jisuanjizuchengyuanli",
+    "initials": "jsjzcyl",
+    "description": "主要内容包括微程序控制器、指令周期、运算器设计。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "analog-electronics",
+    "name": "模拟电子技术",
+    "category": "通信与电子类",
+    "aliases": [
+      "模电",
+      "模拟电路"
+    ],
+    "pinyin": "monidianzijishu",
+    "initials": "mndzjs",
+    "description": "主要内容包括运算放大器、差分放大电路、负反馈放大电路。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "digital-electronics",
+    "name": "数字电子技术",
+    "category": "通信与电子类",
+    "aliases": [
+      "数电",
+      "数电A",
+      "数电B",
+      "数字电路",
+      "触发器",
+      "组合逻辑电路",
+      "时序逻辑电路"
+    ],
+    "pinyin": "shuzidianzijishu",
+    "initials": "szdzjs",
+    "description": "主要内容包括卡诺图、逻辑门、逻辑代数。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "communications",
+    "name": "通信原理",
+    "category": "通信与电子类",
+    "aliases": [
+      "通原"
+    ],
+    "pinyin": "tongxinyuanli",
+    "initials": "txyl",
+    "description": "主要内容包括数字调制、码间串扰、误码率。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "signals-and-systems",
+    "name": "信号与系统",
+    "category": "通信与电子类",
+    "aliases": [
+      "信号",
+      "信号与系统A",
+      "信号与系统B",
+      "信号系统",
+      "信系"
+    ],
+    "pinyin": "xinhaoyuxitong",
+    "initials": "xhyxt",
+    "description": "主要内容包括傅里叶变换、拉普拉斯变换、卷积积分。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "dsp",
+    "name": "数字信号处理",
+    "category": "通信与电子类",
+    "aliases": [
+      "DSP",
+      "数字信号处理(DSP)"
+    ],
+    "pinyin": "shuzixinhaochuli",
+    "initials": "szxhcl",
+    "description": "主要内容包括数字滤波器、离散傅里叶变换、快速傅里叶变换。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "circuits",
+    "name": "电路分析基础",
+    "category": "通信与电子类",
+    "aliases": [
+      "电分",
+      "电分A",
+      "电分B",
+      "电路",
+      "电路分析",
+      "电路理论"
+    ],
+    "pinyin": "dianlufenxijichu",
+    "initials": "dlfxjc",
+    "description": "主要内容包括基尔霍夫、戴维南、诺顿定理。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "engineering-drawing",
+    "name": "工程制图",
+    "category": "其他专业课",
+    "aliases": [
+      "工图"
+    ],
+    "pinyin": "gongchengzhitu",
+    "initials": "gczt",
+    "description": "主要内容包括三视图、剖视图、正投影法。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "algorithms",
+    "name": "算法分析与设计",
+    "category": "计算机类",
+    "aliases": [
+      "算法",
+      "算法设计",
+      "算法分析"
+    ],
+    "pinyin": "suanfafenxiyusheji",
+    "initials": "sffxysj",
+    "description": "主要内容包括动态规划、贪心算法、分治法。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "web-development",
+    "name": "Web 开发技术",
+    "category": "计算机类",
+    "aliases": [
+      "web",
+      "web双语"
+    ],
+    "pinyin": "webkaifajishu",
+    "initials": "wkfjs",
+    "description": "主要内容包括HTML5、层叠样式表、JavaScript。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "computer-systems",
+    "name": "计算机系统基础",
+    "category": "计算机类",
+    "aliases": [
+      "计算机系统基础I",
+      "计系",
+      "CSAPP",
+      "ICS"
+    ],
+    "pinyin": "jisuanjixitongjichu",
+    "initials": "jsjxtjc",
+    "description": "主要内容包括机器级表示、异常控制流、存储器层次结构。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "switching-principles",
+    "name": "现代交换原理",
+    "category": "通信与电子类",
+    "aliases": [
+      "交换机",
+      "交换原理",
+      "现代交换"
+    ],
+    "pinyin": "xiandaijiaohuanyuanli",
+    "initials": "xdjhyl",
+    "description": "主要内容包括程控交换、时分交换、交换网络。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "pe",
+    "name": "体育",
+    "category": "公共基础课",
+    "aliases": [
+      "体育",
+      "体测"
+    ],
+    "pinyin": "tiyu",
+    "initials": "ty",
+    "description": "主要内容包括体质健康测试、坐位体前屈。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "information-theory",
+    "name": "信息论与编码",
+    "category": "通信与电子类",
+    "aliases": [
+      "信息论"
+    ],
+    "pinyin": "xinxilunyubianma",
+    "initials": "xxlybm",
+    "description": "主要内容包括信息熵、信源编码、信道容量。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "military-theory",
+    "name": "军事理论",
+    "category": "公共基础课",
+    "aliases": [
+      "军理"
+    ],
+    "pinyin": "junshililun",
+    "initials": "jsll",
+    "description": "主要内容包括国防建设、军事思想、信息化战争。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "innovation-management",
+    "name": "创新创业管理",
+    "category": "其他专业课",
+    "aliases": [
+      "创新创业",
+      "双创",
+      "创管"
+    ],
+    "pinyin": "chuangxinchuangyeguanli",
+    "initials": "cxcygl",
+    "description": "主要内容包括商业模式画布、创业计划书。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "mcu",
+    "name": "单片机原理及应用",
+    "category": "通信与电子类",
+    "aliases": [
+      "单片机",
+      "51单片机",
+      "STM32"
+    ],
+    "pinyin": "danpianjiyuanlijiyingyong",
+    "initials": "dpjyljyy",
+    "description": "主要内容包括MCS-51、8051、定时器中断。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "ideology-politics",
+    "name": "思想政治理论",
+    "category": "公共基础课",
+    "aliases": [
+      "思政",
+      "近代史",
+      "近代史纲要",
+      "近现代史",
+      "思修",
+      "习概"
+    ],
+    "pinyin": "sixiangzhengzhililun",
+    "initials": "sxzzll",
+    "description": "主要内容包括辛亥革命、洋务运动、思想道德与法治。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "microcomputer",
+    "name": "微机原理与接口技术",
+    "category": "通信与电子类",
+    "aliases": [
+      "微机",
+      "微机原理"
+    ],
+    "pinyin": "weijiyuanliyujiekoujishu",
+    "initials": "wjylyjkjs",
+    "description": "主要内容包括8086、8255A、8259A。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "maogai",
+    "name": "毛泽东思想和中国特色社会主义理论体系概论",
+    "category": "公共基础课",
+    "aliases": [
+      "毛概"
+    ],
+    "pinyin": "maozedongsixianghezhongguoteseshehuizhuyililuntixigailun",
+    "initials": "mzdsxhzgtsshzylltxgl",
+    "description": "主要内容包括毛泽东思想、新民主主义革命理论。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "physics-lab",
+    "name": "大学物理实验",
+    "category": "公共基础课",
+    "aliases": [
+      "物理实验",
+      "大物实验"
+    ],
+    "pinyin": "daxuewulishiyan",
+    "initials": "dxwlsy",
+    "description": "主要内容包括迈克耳孙干涉仪、牛顿环实验、霍尔效应实验。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "ee-lab",
+    "name": "电工电子实验",
+    "category": "通信与电子类",
+    "aliases": [
+      "电工电子实验1",
+      "电工电子实验二",
+      "电工电子B",
+      "电工电子"
+    ],
+    "pinyin": "diangongdianzishiyan",
+    "initials": "dgdzsy",
+    "description": "主要内容包括电工实验、电子实验、电工实习。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "electromagnetics",
+    "name": "电磁场与电磁波",
+    "category": "通信与电子类",
+    "aliases": [
+      "电磁场",
+      "电磁波"
+    ],
+    "pinyin": "diancichangyudiancibo",
+    "initials": "dccydcb",
+    "description": "主要内容包括麦克斯韦方程、坡印廷矢量、均匀平面波。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "comm-electronics",
+    "name": "通信电子线路",
+    "category": "通信与电子类",
+    "aliases": [
+      "通电",
+      "高频电子线路",
+      "高频"
+    ],
+    "pinyin": "tongxindianzixianlu",
+    "initials": "txdzxl",
+    "description": "主要内容包括高频功率放大器、谐振功率放大器、混频器。",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "mayuan",
+    "name": "马克思主义基本原理",
+    "category": "公共基础课",
+    "aliases": [
+      "马原"
+    ],
+    "pinyin": "makesizhuyijibenyuanli",
+    "initials": "mkszyjbyl",
+    "description": "主要内容包括辩证唯物主义、剩余价值理论、唯物辩证法。",
+    "updatedAt": "2026-12-27"
+  }
+]

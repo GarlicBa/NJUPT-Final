@@ -31,7 +31,7 @@ const feedback = issues + '?title=' + encodeURIComponent('资料反馈 · ' + m.
     <dt>文件名</dt><dd>{m.publicFilename ?? m.title}</dd>
     <dt>格式与大小</dt><dd>{m.format.toUpperCase()} · {size(m.sizeBytes)}</dd>
     <dt>更新时间</dt><dd>{m.updatedAt}</dd>
-    <dt>来源与作者</dt><dd>{[m.source, m.author].filter(Boolean).join(' · ')}</dd>
+    <dt>来源与作者</dt><dd>{[m.source, 'author' in m ? m.author : null].filter(Boolean).join(' · ')}</dd>
     <dt>SHA-256</dt><dd><code>{m.sha256}</code></dd>
   </dl>
   <Preview/>

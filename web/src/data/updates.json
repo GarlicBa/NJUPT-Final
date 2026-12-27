@@ -1,242 +1,336 @@
 [
   {
-    "id": "update-calculus",
-    "date": "2026-12-26",
-    "summary": "[示例] 新增《高等数学》期末复习清单",
+    "id": "batch-20261227-141245-aaaf432e",
+    "date": "2026-12-27",
+    "summary": "更新 29 门课程的 305 份资料。",
     "courseSlugs": [
+      "digital-electronics",
+      "algorithms",
+      "physics",
+      "web-development",
+      "computer-organization",
+      "computer-systems",
+      "switching-principles",
+      "pe",
+      "signals-and-systems",
+      "information-theory",
+      "military-theory",
+      "innovation-management",
+      "mcu",
+      "ideology-politics",
+      "engineering-drawing",
+      "microcomputer",
+      "dsp",
+      "probability",
+      "analog-electronics",
+      "maogai",
+      "physics-lab",
+      "circuits",
+      "ee-lab",
+      "electromagnetics",
+      "computer-networks",
+      "communications",
+      "comm-electronics",
+      "mayuan",
       "calculus"
     ],
     "materialIds": [
-      "calculus-2024-review"
+      "mat-8b6d2c05a0f6d301b501aa51",
+      "mat-d6cd4c292954660c6b5f261f",
+      "mat-49c51d98af03a693a9267ad0",
+      "mat-9198beed1707f800acfa7adf",
+      "mat-64cc4421d6fa11564b7189c2",
+      "mat-e99e7b1804ddabf9ad1ad190",
+      "mat-537b3d9819a5c792d9da04b9",
+      "mat-c568ccc94ad29e4dda4a99a0",
+      "mat-c330e10c9535486036625f97",
+      "mat-daacbd9d512a46aee2a987d9",
+      "mat-1436610e3c294cc1ab8b8f6f",
+      "mat-be82fc632fc509b88c25180b",
+      "mat-ddbda60c6bed5770ea85ba41",
+      "mat-c1a9bba25d8dfeda08d86961",
+      "mat-b5f36ab66560b839fe0ece8c",
+      "mat-235738e27e6ba2b37e4a15e0",
+      "mat-a59b3cd8b18a00dfc77c1a05",
+      "mat-c7547220a9396e0da8337804",
+      "mat-545b26fc6cf677b4b1afc58f",
+      "mat-f26c220540fe754c2edfcd79",
+      "mat-4ce6121377eaf4928efa207f",
+      "mat-a5cd48f86128ac98e0a133a4",
+      "mat-dfe06062fefd26bd48139c3a",
+      "mat-e2a7498cdff470bc11dfd27d",
+      "mat-b9f870e70ba24ca3b67911f7",
+      "mat-52b8a550c0786480d3590bf0",
+      "mat-b13c6c6202e9de46cfa0fe70",
+      "mat-01af850817a050eda7c8f4a4",
+      "mat-ae9095faede8501106d455d5",
+      "mat-af4bb4ecd6b07b513af73811",
+      "mat-f9ba84ff7fedd3367bc9a0cb",
+      "mat-6bdc250b33c54f71dfacfaf2",
+      "mat-3c05d25e11ab38ce659f5a62",
+      "mat-d1b876b3046feccd7757c802",
+      "mat-efe3fffbe77b5004eb13101d",
+      "mat-2b4ca088560ce87661631c5d",
+      "mat-ef2124297a386448a23285b1",
+      "mat-301b77825d2eacc589d09b63",
+      "mat-1c1f9aa18ba7276aa4a3d22c",
+      "mat-971695451d30275036c0834b",
+      "mat-4090cb6018fafed858a50788",
+      "mat-24d6ec778ef963905b1ae1ac",
+      "mat-cdd13729b5b6dd89054b2a1e",
+      "mat-e65554ae2a4840f657033cac",
+      "mat-2b3edee9ef4f5782e8fa5732",
+      "mat-f001b7624849dbb4dfbf142c",
+      "mat-ea1fe7e288d9043a3f9b801d",
+      "mat-c31c21c91699f7a5e1056337",
+      "mat-3c11c26c86080b2c1f57b4ac",
+      "mat-9c2777b8236fefc70f3d3dfe",
+      "mat-196070cbb895b037270c3459",
+      "mat-03c0f723b5c8a9bb0b4ea745",
+      "mat-d0efec855cd550b87d382e16",
+      "mat-2c952f0c9665771543afd29f",
+      "mat-088bdbd9339b7ba5bd28456c",
+      "mat-11fd7c42e1ca935df68d21e6",
+      "mat-5ba90c4308eb9fdbd681ee30",
+      "mat-ac2053675fcf01ed2836ef43",
+      "mat-c5c236976162a95792b629e7",
+      "mat-eb8b7c6d625e89934c0efa38",
+      "mat-1e3f216ee2d5ae0e4a32ac84",
+      "mat-a8693bfe246b5d6d72b2d954",
+      "mat-4d339a21f0c8d5a92ca03845",
+      "mat-8709d3386a2346a6aabf69a6",
+      "mat-095ed8c96902b1c02c3e7dc3",
+      "mat-1e215f6df561e4dcfaed9177",
+      "mat-e10084c5d616a7741bf05ec7",
+      "mat-863d3b212c7146c206ddb814",
+      "mat-2386078a23c4021d374daa15",
+      "mat-9b9a3f08f785faffaf6cd09c",
+      "mat-441ed61016386596dc555a6f",
+      "mat-7f4910c519fc2fa272f6013f",
+      "mat-73413a34e4529c3831d8d6c8",
+      "mat-12a7df536f02c883e6640676",
+      "mat-59068fcd42aac955cfe4f55b",
+      "mat-cf875b54eb9ccbda23040638",
+      "mat-332f406e1f5037e22772bbed",
+      "mat-e2a00399b8bcaaab00a45c9d",
+      "mat-b4bf74038be993fd49e43fb6",
+      "mat-47628e13257ee6e9ab041954",
+      "mat-e934007a419c28be29966fa7",
+      "mat-5434a9d110a030095f6618b7",
+      "mat-f73568354d73ba1404f8c12a",
+      "mat-ea4d5d8faac8d6e32da82b61",
+      "mat-a8a34a41e33cfd4979d33dd0",
+      "mat-ca94eecba6186896967cb133",
+      "mat-a93a6e609e007c681684f57f",
+      "mat-de7998ae827a9aecd38eeb8d",
+      "mat-0b5bb697a6884036a4a62a25",
+      "mat-3b337fd147bd91f4f074a3b0",
+      "mat-438812049b07b1cf58393ec6",
+      "mat-fd24ffc315c2cce2fdc5b4d4",
+      "mat-18eb3b8fd784597e584938d8",
+      "mat-22060921e5e6ee3b27e04af1",
+      "mat-988061c4feece7c4c6caba6f",
+      "mat-4384798dec88323aadd750de",
+      "mat-6e68273db064b516c3af5c37",
+      "mat-280e76ab53dd080b863c9f63",
+      "mat-235e17a703edee4c2272605f",
+      "mat-458be9e5db24f9d62f5af2ef",
+      "mat-33150653e51aceca8c00ff80",
+      "mat-14879319e8c42c732978bcb6",
+      "mat-fb856cb48b8438b7241fc3c4",
+      "mat-d89bf0aeee316c072e352840",
+      "mat-a7bb098cf4085ab1e43561fb",
+      "mat-7916aa9195e0149d08f1ef26",
+      "mat-34b67bc15109687fb22a715a",
+      "mat-37ad4484a7f7299926bb35f9",
+      "mat-82a3421024c69d36788a2483",
+      "mat-69b0d3cb70864e34fe988514",
+      "mat-8cc77b0d12cc435e2d7778de",
+      "mat-93be96f06a927b4a7ffec2f1",
+      "mat-13d814bf1578b56b9ce96f9b",
+      "mat-a2b869a86cf2495c7c117075",
+      "mat-9cdf94ba040a7593eae96ddb",
+      "mat-4c393c92dd472fea58cae9ae",
+      "mat-09ebb937ab58bf87da98fdc1",
+      "mat-0452ba443269e9528071a080",
+      "mat-fabd2501074d28752d6a8817",
+      "mat-b36c5a3c423c55c885852bd8",
+      "mat-32adaa4b89a796fecac18607",
+      "mat-d95dbee23ea82023757ee4da",
+      "mat-0b56d391aefdb5d7d63e63e9",
+      "mat-fea7a86346073b146db4a0e3",
+      "mat-3b403a856307c7562d071d1f",
+      "mat-845dac3090b5428a1fa4217c",
+      "mat-67af2655eb5b15e42454d402",
+      "mat-6d2b7771645e35e362f20db1",
+      "mat-46faa7eabc04988d22ffd09d",
+      "mat-f41d3713767413ed8c0b9abf",
+      "mat-5229ed95f68bfae0680305e0",
+      "mat-d152e2488b2d4b1a3d8f4d87",
+      "mat-d1694c112e67754865c59916",
+      "mat-ac71a2a0f695f768b019dad6",
+      "mat-775532b92a86b932eb270f00",
+      "mat-e3b5d78cd03546d47d3a43db",
+      "mat-da8836404f1b1407b7fe07e9",
+      "mat-9fb446315c785feed00ab2f7",
+      "mat-e460394efc89c02230cb6a2b",
+      "mat-b5d2e79ddfb4f4be1a267a54",
+      "mat-25468fa86cab2cce22704f03",
+      "mat-23c37fcff4dd9d6f01792ce0",
+      "mat-7ab30b72f816eb1855c88e89",
+      "mat-3f866860b1e51ccf07caf44a",
+      "mat-95189511402c56f48c50ec80",
+      "mat-9eeb0ec7e08140f6c39ab007",
+      "mat-39cfda8b0ee295a970dfc301",
+      "mat-fb448e283782e41c7692ea6e",
+      "mat-e446c94e8b6f2c217bee34bb",
+      "mat-4d9cee63e3e6adcbc578965f",
+      "mat-0a142fb76ebe712f0a42e59b",
+      "mat-5f3e9736914d3fe5bd6d8016",
+      "mat-2d0a4ff400b1ec81c1b5f84a",
+      "mat-8a8c0e5857eac91467986c86",
+      "mat-eed8fa8c9528741b559d6568",
+      "mat-585b7696bf9c03aa34dda68a",
+      "mat-6181d5a9c8f3550109586dbf",
+      "mat-bf452916b8286ca9ae3f2dcc",
+      "mat-9915f941a99fc04ac5d5ae95",
+      "mat-0a30f84545112a13eba530f8",
+      "mat-a280626cbeeaa947998d60c5",
+      "mat-bfe365039950bd629639865e",
+      "mat-8ccb6a11fdda71a8f79344d2",
+      "mat-63397a773cb901299e3d370d",
+      "mat-3f936105e705afec425536c7",
+      "mat-440cd00496bc09f29391133a",
+      "mat-33c08f6aeee30d79d3a8832b",
+      "mat-0e6fc1295a0bff4f0b4002b1",
+      "mat-a9d16310e784399102e6bff2",
+      "mat-82eba2e25aea92cee8770dc4",
+      "mat-2256596d67ba445a7c564acf",
+      "mat-a8a685ce8040b0f39b53cfe2",
+      "mat-11ee5126cbdbadd7263738e9",
+      "mat-a1dc7821f1d372d65565497b",
+      "mat-77769ee18e9a8c6356379efa",
+      "mat-fb0dc52d9f874c9da92c4226",
+      "mat-782bc6d3116053427e508765",
+      "mat-19a7eef0013928cf5a1036fc",
+      "mat-a17b17cc4e9aa8a49f8c682e",
+      "mat-ca45697462bda75135f656ba",
+      "mat-858a105ccc4ac264a25ffdfe",
+      "mat-80942b585ed8cc4d0a5d0c13",
+      "mat-84985d0f8be9ccc971db55ff",
+      "mat-216c673003dfbce8ffbd56b1",
+      "mat-fdf615d68ed1a5328647fcac",
+      "mat-738a6aefad2e78286809c311",
+      "mat-17d7d5384450dc7863f16e80",
+      "mat-fa4d21c5281f2f794cded99c",
+      "mat-f24b4e2660f7a82a34389a4c",
+      "mat-8c924b68bb7cf8456bdd4f71",
+      "mat-f53f8b1740a655346da245fa",
+      "mat-691efa187cb5a84ea64476aa",
+      "mat-8c79eb6e202519f0b0b56112",
+      "mat-eb54d769432072e4a817ccc3",
+      "mat-0dbce2f15c1fc74ccc0b4971",
+      "mat-8536f16293129a22b346b736",
+      "mat-d619cc4614cc1a909fc234d9",
+      "mat-1629e09d8880d6d4ff514a5a",
+      "mat-c2184f47f0f136ffc3e66d95",
+      "mat-d6c6ddc844d89e46a343035b",
+      "mat-98cd61ed87b501cdede4b112",
+      "mat-9c0095d036bd5a7bff58657f",
+      "mat-5f52480be83b4befefb81db5",
+      "mat-cd156efe3d5092d58a70fe1d",
+      "mat-b3125964702dcf82800c9467",
+      "mat-f86cdc37d27f85a7589ff825",
+      "mat-38fe84b9fe0ec90aec991e01",
+      "mat-3316f26e1588a5a5cd15d321",
+      "mat-f6d8f5dfae2d3fe971629646",
+      "mat-b4ec9fb783acb0eaddc93871",
+      "mat-05c093dbc11053aa5f7dc4c5",
+      "mat-25e776292e27b92b497f4ce8",
+      "mat-5edf5b4d131f129a60a309c0",
+      "mat-fe14cea0d6e329bbeb8ad191",
+      "mat-82b04f4da20d253d46a3efa2",
+      "mat-d5c59255a50701e8d38cda18",
+      "mat-16bbae8764e7e85f180ba33f",
+      "mat-f24eb6c436dc1f6b1392c957",
+      "mat-b81618c26fe4e296f405b6b3",
+      "mat-4b90788dc7696fa4f009169c",
+      "mat-56197a7b788b01be23c5d53e",
+      "mat-d0b171f69c8272e7599794ea",
+      "mat-485289ad41c56c429542afd7",
+      "mat-289a593c35780e48c66acb16",
+      "mat-73c953407858c8a8477acbeb",
+      "mat-c651644fb8a65852f266e000",
+      "mat-0711ad0c59bb77e6f3e3a53f",
+      "mat-0bfef55ea87ee4c6bf32487e",
+      "mat-9acc890ac22bad98ffd9fc76",
+      "mat-ae037b23506514900e586d02",
+      "mat-ddcf2eb3d701f010881be813",
+      "mat-613d6d1ffb93a81bcbc7f9e5",
+      "mat-02e3490415ce05428d261cde",
+      "mat-7917a9a12b859a7e3eb5a25c",
+      "mat-90eea62dcc4bd93e3bdc2334",
+      "mat-05de081fa70d0c1ac421cc52",
+      "mat-08255e69ee151aa461e24111",
+      "mat-dfc3c684424acd863a81cce7",
+      "mat-0a1438634d980a07e42c3b72",
+      "mat-5ee31ae5a86184aec3da5eaa",
+      "mat-d15a31692c60d61cf5a5bca5",
+      "mat-1e5e675bb18bb765e0b30d64",
+      "mat-9bcb651156995da30129f8c6",
+      "mat-13018d6d9a55d2464fcfdfad",
+      "mat-e9979ce2b96fd040ba22b613",
+      "mat-3b281849042662658b3d21bf",
+      "mat-939229b13e4f5fe916931867",
+      "mat-6b9a7ca74960b771e06242ca",
+      "mat-c1c5c127d378b8ed00751878",
+      "mat-9bc6dc8800b0f721aef8d25d",
+      "mat-326b0aefef3db6b7c40772a3",
+      "mat-6e5ab4e0c03b263b8eefeae0",
+      "mat-cc884cc06f894891ba3ae7bf",
+      "mat-72f23ec77bafa4d55d7b003e",
+      "mat-5e92c27f69ee43da4b724ba7",
+      "mat-1e09c6a8c3ff3a3ea956f6b4",
+      "mat-2dcdaa14fba1f6fd84ef1a72",
+      "mat-e02169e0bc3064543b18d9fe",
+      "mat-937024c2f65500775c2711d9",
+      "mat-9cb40723f2e90939015e17c2",
+      "mat-6c70f9ff4b2c8ac93ec037c8",
+      "mat-db5bad219a236bc7a6209196",
+      "mat-e3981516effb540c355abced",
+      "mat-943cd887530accfe7e981cdf",
+      "mat-a3baa5de08efdb4ba2b4c11f",
+      "mat-9d4b862de42e3cd75eafc9ce",
+      "mat-3fa77ed6662cd5bfb5d083b9",
+      "mat-7d425f8569725cb23af37c57",
+      "mat-83925ab7acfe16044bf369a2",
+      "mat-e701ad5afba3f02304946cf4",
+      "mat-8da5999c6c389af75e7b83ae",
+      "mat-fd139f82ff0de7d7e17d4b3d",
+      "mat-ec1b9232defbdd2b6e1639c0",
+      "mat-0320851e87b6f5358b75aa22",
+      "mat-75ffd27a94f2941a16b57aee",
+      "mat-d468d3fbadcd684c44267166",
+      "mat-5e488850876e09807435cf67",
+      "mat-167cd4c44da47269fc6da7e3",
+      "mat-26bde2b4a29f4f7311147948",
+      "mat-3b567a7b77b309de0c50b4cd",
+      "mat-4aae3ab08b5417cecc7e2f0b",
+      "mat-e3eadb1e254e0d479e86c969",
+      "mat-7f551471dab3326861e3d9e3",
+      "mat-849b354a937375c6b56502f9",
+      "mat-e9eaab8ad8fea03eda31f61b",
+      "mat-81102fa85593597ffd0beb38",
+      "mat-0d3ac139d081d8418eb554be",
+      "mat-9d348078399f36e68caa1cfc",
+      "mat-5cede226800f5d1a3e3292db",
+      "mat-1f5e51bd98d8f5e27a780443",
+      "mat-525f1e05f7f3d69b3d302ec2",
+      "mat-5a32885bd668a25859ae9ff9",
+      "mat-1133cb05db603689cc90016a",
+      "mat-323f77ccc008a3cecf912977",
+      "mat-2c5b372b232b331eb511b1a6"
     ],
-    "isSample": true
-  },
-  {
-    "id": "update-physics",
-    "date": "2026-12-25",
-    "summary": "[示例] 新增《大学物理》期末复习清单",
-    "courseSlugs": [
-      "physics"
-    ],
-    "materialIds": [
-      "physics-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-computer-organization",
-    "date": "2026-12-24",
-    "summary": "[示例] 新增《计算机组成原理》期末复习清单",
-    "courseSlugs": [
-      "computer-organization"
-    ],
-    "materialIds": [
-      "computer-organization-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-databases",
-    "date": "2026-12-23",
-    "summary": "[示例] 新增《数据库原理》期末复习清单",
-    "courseSlugs": [
-      "databases"
-    ],
-    "materialIds": [
-      "databases-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-communications",
-    "date": "2026-12-22",
-    "summary": "[示例] 新增《通信原理》期末复习清单",
-    "courseSlugs": [
-      "communications"
-    ],
-    "materialIds": [
-      "communications-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-circuits",
-    "date": "2026-12-21",
-    "summary": "[示例] 新增《电路分析》期末复习清单",
-    "courseSlugs": [
-      "circuits"
-    ],
-    "materialIds": [
-      "circuits-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-management",
-    "date": "2026-12-20",
-    "summary": "[示例] 新增《管理学》期末复习清单",
-    "courseSlugs": [
-      "management"
-    ],
-    "materialIds": [
-      "management-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-linear-algebra",
-    "date": "2026-12-19",
-    "summary": "[示例] 新增《线性代数》期末复习清单",
-    "courseSlugs": [
-      "linear-algebra"
-    ],
-    "materialIds": [
-      "linear-algebra-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-english",
-    "date": "2026-12-18",
-    "summary": "[示例] 新增《大学英语》期末复习清单",
-    "courseSlugs": [
-      "english"
-    ],
-    "materialIds": [
-      "english-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-data-structures",
-    "date": "2026-12-17",
-    "summary": "[示例] 新增《数据结构》期末复习清单",
-    "courseSlugs": [
-      "data-structures"
-    ],
-    "materialIds": [
-      "data-structures-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-analog-electronics",
-    "date": "2026-12-16",
-    "summary": "[示例] 新增《模拟电子技术》期末复习清单",
-    "courseSlugs": [
-      "analog-electronics"
-    ],
-    "materialIds": [
-      "analog-electronics-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-signals-and-systems",
-    "date": "2026-12-15",
-    "summary": "[示例] 新增《信号与系统》期末复习清单",
-    "courseSlugs": [
-      "signals-and-systems"
-    ],
-    "materialIds": [
-      "signals-and-systems-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-engineering-drawing",
-    "date": "2026-12-14",
-    "summary": "[示例] 新增《工程制图》期末复习清单",
-    "courseSlugs": [
-      "engineering-drawing"
-    ],
-    "materialIds": [
-      "engineering-drawing-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-accounting",
-    "date": "2026-12-13",
-    "summary": "[示例] 新增《基础会计》期末复习清单",
-    "courseSlugs": [
-      "accounting"
-    ],
-    "materialIds": [
-      "accounting-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-probability",
-    "date": "2026-12-12",
-    "summary": "[示例] 新增《概率论与数理统计》期末复习清单",
-    "courseSlugs": [
-      "probability"
-    ],
-    "materialIds": [
-      "probability-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-computer-networks",
-    "date": "2026-12-11",
-    "summary": "[示例] 新增《计算机网络》期末复习清单",
-    "courseSlugs": [
-      "computer-networks"
-    ],
-    "materialIds": [
-      "computer-networks-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-operating-systems",
-    "date": "2026-12-10",
-    "summary": "[示例] 新增《操作系统》期末复习清单",
-    "courseSlugs": [
-      "operating-systems"
-    ],
-    "materialIds": [
-      "operating-systems-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-digital-electronics",
-    "date": "2026-12-09",
-    "summary": "[示例] 新增《数字电子技术》期末复习清单",
-    "courseSlugs": [
-      "digital-electronics"
-    ],
-    "materialIds": [
-      "digital-electronics-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-dsp",
-    "date": "2026-12-08",
-    "summary": "[示例] 新增《数字信号处理》期末复习清单",
-    "courseSlugs": [
-      "dsp"
-    ],
-    "materialIds": [
-      "dsp-2024-review"
-    ],
-    "isSample": true
-  },
-  {
-    "id": "update-economics",
-    "date": "2026-12-07",
-    "summary": "[示例] 新增《经济学原理》期末复习清单",
-    "courseSlugs": [
-      "economics"
-    ],
-    "materialIds": [
-      "economics-2024-review"
-    ],
-    "isSample": true
+    "isSample": false
   }
 ]
