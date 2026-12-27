@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">邮你复习 · NJUPT Final</title>
+  <desc id="desc">南京邮电大学本科生期末复习资料共享平台，由 GarlicBa 维护的非官方公益项目。</desc>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <g fill="#354247" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">
+    <g transform="translate(86 74) scale(2)" fill="none" stroke="#165b59" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M14 7C10 4 6 4 2 4v17c4 0 8 0 12 3 4-3 8-3 12-3V4c-4 0-8 0-12 3Zm0 0v17"/>
+      <path d="M6 10q2 0 5 1m-5 3q2 0 5 1m6-4q3-1 5-1m-5 5q3-1 5-1"/>
+    </g>
+    <g font-family="Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif SC', serif" font-weight="700">
+      <text x="161" y="116" fill="#165b59" font-size="42">NJUPT Final</text>
+      <text x="84" y="316" fill="#192b30" font-size="126">邮你复习</text>
+    </g>
+    <text x="90" y="403" font-size="42">南京邮电大学本科生期末复习资料共享平台</text>
+    <path d="M90 488H1110" stroke="#dce3e2" stroke-width="2"/>
+    <text x="90" y="551" font-size="28">由 GarlicBa 维护的非官方公益项目</text>
+  </g>
+</svg>
