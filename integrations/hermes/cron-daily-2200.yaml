@@ -1,0 +1,20 @@
+# 调度意图模板。按已安装 Hermes 的 cron 接口人工注册，仓库不会自动导入。
+# 开启前逐项核对
+# - 群授权、独立小号、协议合规与下线方案均经维护者确认。
+# - 本机鉴权、出站限制、管理员私聊白名单、备用通知和回放测试通过。
+# - 已用示例核对目录完整性、磁盘空间、状态备份、审批与回滚。
+# - 已配置固定工作目录、上海时区及单实例执行，确认计划任务无发布权限。
+# - 仅在正式启用时同时开启本模板、SCHEDULE_ENABLED 和 QQ_SYNC_ENABLED。
+name: njupt-final-daily-review
+enabled: false
+schedule: "0 22 * * *"
+timezone: Asia/Shanghai
+skill: njupt-final-ops
+working_directory: "${NJUPT_ROOT}/automation"
+argv: ["uv", "run", "--python", "3.12", "python", "../integrations/hermes/daily_scan.py"]
+env:
+  SCHEDULE_ENABLED: "false"
+  QQ_SYNC_ENABLED: "false"
+  NJUPT_STORAGE_BACKEND: local
+# 令牌、群标识和收件人由本地凭据管理器注入。仅记录退出码和批次号。
+# 同步/扫描/通知失败时停止并人工排查，禁止补跑审批或发布。
