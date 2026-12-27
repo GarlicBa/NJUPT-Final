@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro'
+import Favorite from '../../components/Favorite.astro'
+import Preview from '../../components/Preview.astro'
+import { courses, forCourse, categoryId, types, canPreview, size } from '../../lib/catalog'
+import { url, materialUrl } from '../../lib/paths'
+export function getStaticPaths() {
+  return courses.map(c => ({ params: { slug: c.slug }, props: { c } }))
+}
+const { c } = Astro.props
+const files = forCourse(c.slug)
+---
+<Base title={c.name} description={c.description}>
+  <div class="crumbs"><a href={url()}>首页</a> / <a href={url('#' + categoryId(c.category))}>{c.category}</a> / {c.name}</div>
+  <h1>{c.name} <Favorite kind="courses" id={c.slug}/></h1>
+  <p>{c.description}</p>
+  <p class="muted">{files.length} 份资料 · 最近更新 {c.updatedAt}</p>
+  {files.some(m => m.isSample) && <p class="notice">标有 [示例] 的条目共用通用测试文件，课程与年份仅供检索演示。</p>}
+  {types.map(type => {
+    const rows = files.filter(m => m.type === type)
+    return rows.length > 0 && <section class="group">
+      <h2>{type}</h2>
+      <table>
+        <thead><tr>{['资料名称','年份','格式','大小','更新时间','预览','下载'].map(h => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{rows.map(m => <tr>
+          <td><a href={materialUrl(m.id)}>{m.title}</a></td>
+          <td>{m.examYear ?? '—'}</td><td>{m.format.toUpperCase()}</td><td>{size(m.sizeBytes)}</td>
+          <td><span class="mobile">更新于 </span>{m.updatedAt}</td>
+          <td>{canPreview(m) ? <button class="link" data-preview={url(m.downloadPath)} data-title={m.title} data-format={m.format}>预览</button> : <span class="desktop">—</span>}</td>
+          <td><a href={url(m.downloadPath)} download={m.publicFilename ?? true}>下载</a></td>
+        </tr>)}</tbody>
+      </table>
+    </section>
+  })}
+  <Preview/>
+</Base>

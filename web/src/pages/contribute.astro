@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro'
+import { issues, repo, url } from '../lib/paths'
+---
+<Base title="贡献资料" description="如何分享原创笔记、已公开的试卷和获准转载的学习资料，以及如何更正资料信息。">
+  <h1>贡献资料</h1>
+  <article>
+    <p>如果你有自己整理的笔记、错题或复习提纲，欢迎分享给下一位学这门课的同学。公开试卷和课件请先确认允许转载。</p>
+    <h2>提交前</h2>
+    <ol>
+      <li>写清课程全称、年份、资料类型和适用范围。文件可命名为 <code>计算机网络_2025_复习重点.pdf</code>。</li>
+      <li>说明原作者、来源和授权情况，并注明希望使用的署名或选择匿名。</li>
+      <li>去除姓名、学号、联系方式和聊天截图等隐私信息。请勿上传保密试卷、未经授权的教材扫描件、含宏或可执行文件的压缩包。</li>
+    </ol>
+    <h2>提交与更正</h2>
+    <p>通过 <a href={issues}>GitHub Issue 提交资料说明</a>，附上可公开分享的文件或链接。Issue 内容公开可见，请先确认附件可以公开。维护者审核后再收录。</p>
+    <p>发现错字或课程归类有误，也可以在<a href={repo}>项目仓库</a>提交 Pull Request。涉及版权请查看<a href={url('about/#copyright')}>删除申请说明</a>。</p>
+  </article>
+</Base>

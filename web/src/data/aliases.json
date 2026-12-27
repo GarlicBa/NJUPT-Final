@@ -1,0 +1,236 @@
+{
+  "calculus": {
+    "courseSlug": "calculus",
+    "canonicalName": "高等数学",
+    "pinyin": "gaodengshuxue",
+    "initials": "gdsx",
+    "aliases": [
+      "高数",
+      "高数上",
+      "高数下",
+      "gaoshu",
+      "gs",
+      "Calculus",
+      "Advanced Mathematics"
+    ]
+  },
+  "linear-algebra": {
+    "courseSlug": "linear-algebra",
+    "canonicalName": "线性代数",
+    "pinyin": "xianxingdaishu",
+    "initials": "xxds",
+    "aliases": [
+      "线代",
+      "xiandai",
+      "xd",
+      "Linear Algebra"
+    ]
+  },
+  "probability": {
+    "courseSlug": "probability",
+    "canonicalName": "概率论与数理统计",
+    "pinyin": "gailvlunyushulitongji",
+    "initials": "gllysltj",
+    "aliases": [
+      "概统",
+      "概率论",
+      "概率统计",
+      "gaitong",
+      "gt",
+      "Probability and Statistics"
+    ]
+  },
+  "physics": {
+    "courseSlug": "physics",
+    "canonicalName": "大学物理",
+    "pinyin": "daxuewuli",
+    "initials": "dxwl",
+    "aliases": [
+      "大物",
+      "dawu",
+      "dw",
+      "College Physics"
+    ]
+  },
+  "english": {
+    "courseSlug": "english",
+    "canonicalName": "大学英语",
+    "pinyin": "daxueyingyu",
+    "initials": "dxyy",
+    "aliases": [
+      "大英",
+      "daying",
+      "dy",
+      "College English"
+    ]
+  },
+  "computer-networks": {
+    "courseSlug": "computer-networks",
+    "canonicalName": "计算机网络",
+    "pinyin": "jisuanjiwangluo",
+    "initials": "jsjwl",
+    "aliases": [
+      "计网",
+      "网络",
+      "jiwang",
+      "jw",
+      "Computer Networks"
+    ]
+  },
+  "computer-organization": {
+    "courseSlug": "computer-organization",
+    "canonicalName": "计算机组成原理",
+    "pinyin": "jisuanjizuchengyuanli",
+    "initials": "jsjzcyl",
+    "aliases": [
+      "计组",
+      "组成原理",
+      "jizu",
+      "jz",
+      "Computer Organization"
+    ]
+  },
+  "data-structures": {
+    "courseSlug": "data-structures",
+    "canonicalName": "数据结构",
+    "pinyin": "shujujiegou",
+    "initials": "sjjg",
+    "aliases": [
+      "数构",
+      "Data Structures"
+    ]
+  },
+  "operating-systems": {
+    "courseSlug": "operating-systems",
+    "canonicalName": "操作系统",
+    "pinyin": "caozuoxitong",
+    "initials": "czxt",
+    "aliases": [
+      "OS",
+      "Operating Systems"
+    ]
+  },
+  "databases": {
+    "courseSlug": "databases",
+    "canonicalName": "数据库原理",
+    "pinyin": "shujukuyuanli",
+    "initials": "sjkyl",
+    "aliases": [
+      "数据库",
+      "数据库系统",
+      "DB",
+      "Database Systems"
+    ]
+  },
+  "analog-electronics": {
+    "courseSlug": "analog-electronics",
+    "canonicalName": "模拟电子技术",
+    "pinyin": "monidianzijishu",
+    "initials": "mndzjs",
+    "aliases": [
+      "模电",
+      "模拟电路",
+      "modian",
+      "md",
+      "Analog Electronics"
+    ]
+  },
+  "digital-electronics": {
+    "courseSlug": "digital-electronics",
+    "canonicalName": "数字电子技术",
+    "pinyin": "shuzidianzijishu",
+    "initials": "szdzjs",
+    "aliases": [
+      "数电",
+      "数字电路",
+      "shudian",
+      "sd",
+      "Digital Electronics"
+    ]
+  },
+  "communications": {
+    "courseSlug": "communications",
+    "canonicalName": "通信原理",
+    "pinyin": "tongxinyuanli",
+    "initials": "txyl",
+    "aliases": [
+      "通原",
+      "tongyuan",
+      "ty",
+      "Principles of Communication"
+    ]
+  },
+  "signals-and-systems": {
+    "courseSlug": "signals-and-systems",
+    "canonicalName": "信号与系统",
+    "pinyin": "xinhaoyuxitong",
+    "initials": "xhyxt",
+    "aliases": [
+      "信号",
+      "信系",
+      "Signals and Systems"
+    ]
+  },
+  "dsp": {
+    "courseSlug": "dsp",
+    "canonicalName": "数字信号处理",
+    "pinyin": "shuzixinhaochuli",
+    "initials": "szxhcl",
+    "aliases": [
+      "DSP",
+      "Digital Signal Processing"
+    ]
+  },
+  "circuits": {
+    "courseSlug": "circuits",
+    "canonicalName": "电路分析",
+    "pinyin": "dianlufenxi",
+    "initials": "dlfx",
+    "aliases": [
+      "电路",
+      "电路分析基础",
+      "Circuit Analysis"
+    ]
+  },
+  "engineering-drawing": {
+    "courseSlug": "engineering-drawing",
+    "canonicalName": "工程制图",
+    "pinyin": "gongchengzhitu",
+    "initials": "gczt",
+    "aliases": [
+      "工图",
+      "Engineering Drawing"
+    ]
+  },
+  "economics": {
+    "courseSlug": "economics",
+    "canonicalName": "经济学原理",
+    "pinyin": "jingjixueyuanli",
+    "initials": "jjxyl",
+    "aliases": [
+      "经济学",
+      "Economics"
+    ]
+  },
+  "management": {
+    "courseSlug": "management",
+    "canonicalName": "管理学",
+    "pinyin": "guanlixue",
+    "initials": "glx",
+    "aliases": [
+      "管理学原理",
+      "Management"
+    ]
+  },
+  "accounting": {
+    "courseSlug": "accounting",
+    "canonicalName": "基础会计",
+    "pinyin": "jichukuaiji",
+    "initials": "jckj",
+    "aliases": [
+      "会计学",
+      "会计",
+      "Accounting"
+    ]
+  }
+}

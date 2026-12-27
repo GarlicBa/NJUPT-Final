@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro'
+import { courses, materials } from '../lib/catalog'
+import { courseUrl, materialUrl, url } from '../lib/paths'
+const groups = [['courses','收藏课程'], ['materials','收藏资料'], ['recent','最近浏览']]
+---
+<Base title="我的收藏">
+  <h1>我的收藏</h1>
+  <p>收藏和最近浏览仅保存在当前浏览器，清除网站数据后会丢失。最近浏览最多保留 30 份资料。</p>
+  <noscript>请启用 JavaScript 查看收藏和浏览记录。</noscript>
+  {groups.map(([key, label]) => <section id={key}>
+    <h2>{label}{key === 'recent' && <button class="link" hidden>清空记录</button>}</h2>
+    <ul class="items"></ul>
+    <p class="empty">暂无{label}。<a href={url('#courses')}>浏览课程目录</a></p>
+  </section>)}
+  <div hidden id="entries">
+    {courses.map(c => <a href={courseUrl(c.slug)}>{c.name}</a>)}
+    {materials.map(m => <a href={materialUrl(m.id)}>{m.title}</a>)}
+  </div>
+</Base>
+<script>
+  import { read, save, toggle } from '../lib/saved'
+  import { materialUrl, courseUrl } from '../lib/paths'
+  const template = document.querySelector<HTMLElement>('#entries')!
+  const links = new Map([...template.querySelectorAll('a')].map(a => [a.pathname, a]))
+  function render() {
+    for (const key of ['courses', 'materials', 'recent'] as const) {
+      const section = document.getElementById(key)!
+      const list = section.querySelector('ul')!
+      list.replaceChildren()
+      for (const id of read(key)) {
+        const link = links.get(key === 'courses' ? courseUrl(id) : materialUrl(id))
+        if (!link) continue
+        const li = document.createElement('li')
+        li.append(link.cloneNode(true))
+        if (key !== 'recent') {
+          const button = document.createElement('button')
+          button.className = 'link'
+          button.textContent = '取消收藏'
+          button.onclick = () => toggle(key, id)
+          li.append(button)
+        }
+        list.append(li)
+      }
+      section.querySelector('p')!.hidden = !!list.children.length
+      const clear = section.querySelector<HTMLButtonElement>('h2 button')
+      if (clear) {
+        clear.hidden = !read('recent').length
+        clear.onclick = () => save('recent', [])
+      }
+    }
+  }
+  window.addEventListener('pageshow', render)
+  window.addEventListener('saved-change', render)
+  window.addEventListener('storage', render)
+  render()
+</script>

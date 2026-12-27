@@ -1,0 +1,25 @@
+---
+interface Props { kind: 'courses' | 'materials'; id: string }
+const { kind, id } = Astro.props
+---
+<button data-kind={kind} data-item={id} aria-pressed="false">收藏{kind === 'courses' ? '课程' : '资料'}</button>
+<script>
+  import { read, save, toggle, type Collection } from '../lib/saved'
+  const button = document.querySelector<HTMLButtonElement>('[data-kind]')!
+  const kind = button.dataset.kind as Collection
+  const id = button.dataset.item!
+  const label = button.textContent
+  function refresh() {
+    const selected = read(kind).includes(id)
+    button.textContent = selected ? '取消收藏' : label
+    button.setAttribute('aria-pressed', String(selected))
+  }
+  button.onclick = () => toggle(kind, id)
+  window.addEventListener('saved-change', refresh)
+  window.addEventListener('storage', refresh)
+  window.addEventListener('pageshow', () => {
+    refresh()
+    if (kind === 'materials') save('recent', [id, ...read('recent').filter(i => i !== id)].slice(0, 30))
+  })
+  refresh()
+</script>

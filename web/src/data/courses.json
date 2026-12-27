@@ -1,0 +1,296 @@
+[
+  {
+    "slug": "calculus",
+    "name": "高等数学",
+    "category": "公共基础课",
+    "pinyin": "gaodengshuxue",
+    "initials": "gdsx",
+    "aliases": [
+      "高数",
+      "高数上",
+      "高数下",
+      "gaoshu",
+      "gs",
+      "Calculus",
+      "Advanced Mathematics"
+    ],
+    "description": "主要内容包括函数极限、微分、积分与无穷级数。",
+    "updatedAt": "2026-12-26"
+  },
+  {
+    "slug": "linear-algebra",
+    "name": "线性代数",
+    "category": "公共基础课",
+    "pinyin": "xianxingdaishu",
+    "initials": "xxds",
+    "aliases": [
+      "线代",
+      "xiandai",
+      "xd",
+      "Linear Algebra"
+    ],
+    "description": "主要内容包括行列式、矩阵运算、向量空间与特征值。",
+    "updatedAt": "2026-12-19"
+  },
+  {
+    "slug": "probability",
+    "name": "概率论与数理统计",
+    "category": "公共基础课",
+    "pinyin": "gailvlunyushulitongji",
+    "initials": "gllysltj",
+    "aliases": [
+      "概统",
+      "概率论",
+      "概率统计",
+      "gaitong",
+      "gt",
+      "Probability and Statistics"
+    ],
+    "description": "主要内容包括随机变量、概率分布、参数估计与假设检验。",
+    "updatedAt": "2026-12-12"
+  },
+  {
+    "slug": "physics",
+    "name": "大学物理",
+    "category": "公共基础课",
+    "pinyin": "daxuewuli",
+    "initials": "dxwl",
+    "aliases": [
+      "大物",
+      "dawu",
+      "dw",
+      "College Physics"
+    ],
+    "description": "主要内容包括质点运动、电磁场、振动与波动。",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "slug": "english",
+    "name": "大学英语",
+    "category": "公共基础课",
+    "pinyin": "daxueyingyu",
+    "initials": "dxyy",
+    "aliases": [
+      "大英",
+      "daying",
+      "dy",
+      "College English"
+    ],
+    "description": "主要内容包括阅读理解、听力训练、翻译与写作。",
+    "updatedAt": "2026-12-18"
+  },
+  {
+    "slug": "computer-networks",
+    "name": "计算机网络",
+    "category": "计算机类",
+    "pinyin": "jisuanjiwangluo",
+    "initials": "jsjwl",
+    "aliases": [
+      "计网",
+      "网络",
+      "jiwang",
+      "jw",
+      "Computer Networks"
+    ],
+    "description": "主要内容包括网络分层、路由选择、传输控制与应用协议。",
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "slug": "computer-organization",
+    "name": "计算机组成原理",
+    "category": "计算机类",
+    "pinyin": "jisuanjizuchengyuanli",
+    "initials": "jsjzcyl",
+    "aliases": [
+      "计组",
+      "组成原理",
+      "jizu",
+      "jz",
+      "Computer Organization"
+    ],
+    "description": "主要内容包括数据表示、指令系统、处理器与存储层次。",
+    "updatedAt": "2026-12-24"
+  },
+  {
+    "slug": "data-structures",
+    "name": "数据结构",
+    "category": "计算机类",
+    "pinyin": "shujujiegou",
+    "initials": "sjjg",
+    "aliases": [
+      "数构",
+      "Data Structures"
+    ],
+    "description": "主要内容包括线性表、树、图、查找与排序算法。",
+    "updatedAt": "2026-12-17"
+  },
+  {
+    "slug": "operating-systems",
+    "name": "操作系统",
+    "category": "计算机类",
+    "pinyin": "caozuoxitong",
+    "initials": "czxt",
+    "aliases": [
+      "OS",
+      "Operating Systems"
+    ],
+    "description": "主要内容包括进程调度、内存管理、文件系统与输入输出。",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "slug": "databases",
+    "name": "数据库原理",
+    "category": "计算机类",
+    "pinyin": "shujukuyuanli",
+    "initials": "sjkyl",
+    "aliases": [
+      "数据库",
+      "数据库系统",
+      "DB",
+      "Database Systems"
+    ],
+    "description": "主要内容包括关系代数、SQL、范式与事务管理。",
+    "updatedAt": "2026-12-23"
+  },
+  {
+    "slug": "analog-electronics",
+    "name": "模拟电子技术",
+    "category": "通信与电子类",
+    "pinyin": "monidianzijishu",
+    "initials": "mndzjs",
+    "aliases": [
+      "模电",
+      "模拟电路",
+      "modian",
+      "md",
+      "Analog Electronics"
+    ],
+    "description": "主要内容包括半导体器件、放大电路、反馈与运算放大器。",
+    "updatedAt": "2026-12-16"
+  },
+  {
+    "slug": "digital-electronics",
+    "name": "数字电子技术",
+    "category": "通信与电子类",
+    "pinyin": "shuzidianzijishu",
+    "initials": "szdzjs",
+    "aliases": [
+      "数电",
+      "数字电路",
+      "shudian",
+      "sd",
+      "Digital Electronics"
+    ],
+    "description": "主要内容包括逻辑代数、组合逻辑与时序电路。",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "slug": "communications",
+    "name": "通信原理",
+    "category": "通信与电子类",
+    "pinyin": "tongxinyuanli",
+    "initials": "txyl",
+    "aliases": [
+      "通原",
+      "tongyuan",
+      "ty",
+      "Principles of Communication"
+    ],
+    "description": "主要内容包括信道、调制解调、噪声分析与编码。",
+    "updatedAt": "2026-12-22"
+  },
+  {
+    "slug": "signals-and-systems",
+    "name": "信号与系统",
+    "category": "通信与电子类",
+    "pinyin": "xinhaoyuxitong",
+    "initials": "xhyxt",
+    "aliases": [
+      "信号",
+      "信系",
+      "Signals and Systems"
+    ],
+    "description": "主要内容包括线性时不变系统、卷积、傅里叶与拉普拉斯变换。",
+    "updatedAt": "2026-12-15"
+  },
+  {
+    "slug": "dsp",
+    "name": "数字信号处理",
+    "category": "通信与电子类",
+    "pinyin": "shuzixinhaochuli",
+    "initials": "szxhcl",
+    "aliases": [
+      "DSP",
+      "Digital Signal Processing"
+    ],
+    "description": "主要内容包括离散序列、频谱分析、快速傅里叶变换与数字滤波器。",
+    "updatedAt": "2026-12-08"
+  },
+  {
+    "slug": "circuits",
+    "name": "电路分析",
+    "category": "通信与电子类",
+    "pinyin": "dianlufenxi",
+    "initials": "dlfx",
+    "aliases": [
+      "电路",
+      "电路分析基础",
+      "Circuit Analysis"
+    ],
+    "description": "主要内容包括网络定理、等效电路、动态响应与正弦稳态分析。",
+    "updatedAt": "2026-12-21"
+  },
+  {
+    "slug": "engineering-drawing",
+    "name": "工程制图",
+    "category": "其他专业课",
+    "pinyin": "gongchengzhitu",
+    "initials": "gczt",
+    "aliases": [
+      "工图",
+      "Engineering Drawing"
+    ],
+    "description": "主要内容包括投影、组合体、剖视图与尺寸标注。",
+    "updatedAt": "2026-12-14"
+  },
+  {
+    "slug": "economics",
+    "name": "经济学原理",
+    "category": "其他专业课",
+    "pinyin": "jingjixueyuanli",
+    "initials": "jjxyl",
+    "aliases": [
+      "经济学",
+      "Economics"
+    ],
+    "description": "主要内容包括供需模型、市场结构、国民收入与经济增长。",
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "slug": "management",
+    "name": "管理学",
+    "category": "其他专业课",
+    "pinyin": "guanlixue",
+    "initials": "glx",
+    "aliases": [
+      "管理学原理",
+      "Management"
+    ],
+    "description": "主要内容包括计划、组织、领导与控制。",
+    "updatedAt": "2026-12-20"
+  },
+  {
+    "slug": "accounting",
+    "name": "基础会计",
+    "category": "其他专业课",
+    "pinyin": "jichukuaiji",
+    "initials": "jckj",
+    "aliases": [
+      "会计学",
+      "会计",
+      "Accounting"
+    ],
+    "description": "主要内容包括借贷记账法、会计凭证、账簿与财务报表。",
+    "updatedAt": "2026-12-13"
+  }
+]

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'
+import { url, issues } from '../lib/paths'
+---
+<Base title="404 · 找不到页面" description="页面可能已移动或资料已下架，请返回课程目录重新查找。" missing>
+  <h1>404 · 找不到页面</h1>
+  <p>页面可能已移动，或资料已下架。请<a href={url()}>回到首页搜索</a>，也可以<a href={url('#courses')}>浏览课程目录</a>。</p>
+  <p>如果是站内链接失效，欢迎<a href={issues}>反馈问题</a>。</p>
+</Base>
