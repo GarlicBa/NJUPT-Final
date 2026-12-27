@@ -1,0 +1,27 @@
+# Hermes 配置片段。按已安装版本逐项合并，勿覆盖整个用户配置。
+# 默认不启动 MCP 服务。当前交付直接用本地 CLI，无需 qq-file-mcp。
+mcp_servers: {}
+# 如另行部署只读 MCP 包装器，确认工具白名单后方可替换上面的空映射。
+# mcp_servers:
+#   njupt_review:
+#     command: "${NJUPT_READONLY_MCP_BIN}"
+#     args: ["--stdio"]
+#     env:
+#       NJUPT_ROOT: "${NJUPT_ROOT}"
+# 包装器需自行提供，只允许查询脱敏批次摘要。不要把 njupt-final 当作 MCP server。
+
+# 以下为项目接线说明，单独交给受信任的本地启动器，不是 Hermes 内置配置键。
+# local_cli:
+#   cwd: "${NJUPT_ROOT}/automation"
+#   argv: ["uv", "run", "--python", "3.12", "njupt-final"]
+#   skill: njupt-final-ops
+#   scheduled_argv: ["uv", "run", "--python", "3.12", "python", "../integrations/hermes/daily_scan.py"]
+# 仅向隔离的采集/事件进程注入以下环境变量。禁止把真实值写入此文件、模型或命令行。
+# SCHEDULE_ENABLED=false
+# QQ_SYNC_ENABLED=false
+# ONEBOT_BASE_URL=${ONEBOT_BASE_URL}
+# ONEBOT_TOKEN=${ONEBOT_TOKEN}
+# QQ_GROUP_ID=${QQ_GROUP_ID}
+# ADMIN_QQ_ID=${ADMIN_QQ_ID}
+# NJUPT_STORAGE_BACKEND=local
+# NJUPT_LOCAL_STORAGE_DIR=data/storage
