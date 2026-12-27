@@ -122,6 +122,12 @@ footer .wrap { flex-wrap: wrap; gap: 6px 20px }
 #results h2 { margin-top: 18px }
 
 .notice { background: var(--surface-subtle); padding: 9px 14px; border-left: 3px solid var(--accent-underline); color: var(--muted); font-size: 14px; margin: 18px 0 }
+.batch-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 16px 0 8px; padding: 9px 12px; background: var(--surface-subtle); border: 1px solid var(--rule); border-radius: var(--radius); font-size: 14px }
+.batch-bar button:disabled { opacity: 0.45; cursor: not-allowed }
+.batch-check { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); cursor: pointer }
+.file-pick { display: inline-flex; align-items: flex-start; gap: 8px }
+.pick-item, #select-all { width: 15px; height: 15px; margin-top: 4px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0 }
+#select-all { margin-top: 0 }
 .group h2 { font-size: 20px; border: none }
 table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px }
 th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--rule) }

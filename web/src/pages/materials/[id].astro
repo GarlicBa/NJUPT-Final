@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro'
 import Favorite from '../../components/Favorite.astro'
 import Preview from '../../components/Preview.astro'
 import { courses, materials, canPreview, size } from '../../lib/catalog'
-import { url, courseUrl, issues } from '../../lib/paths'
+import { url, downloadUrl, courseUrl, issues } from '../../lib/paths'
 export function getStaticPaths() {
   return materials.map(m => ({ params: { id: m.id }, props: { m } }))
 }
@@ -18,7 +18,7 @@ const feedback = issues + '?title=' + encodeURIComponent('资料反馈 · ' + m.
   <p>{m.summary}</p>
   <div class="actions">
     {canPreview(m) && <button data-preview={file} data-title={m.title} data-format={m.format}>展开预览</button>}
-    <a class="primary" href={file} download={m.publicFilename ?? true}>下载文件</a>
+    <a class="primary" href={downloadUrl(m.downloadPath)} download={m.publicFilename ?? true}>下载文件</a>
     <Favorite kind="materials" id={m.id}/>
     <button id="copy">复制分享链接</button>
     <a href={feedback}>错误反馈 ↗</a>

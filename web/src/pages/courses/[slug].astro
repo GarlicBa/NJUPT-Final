@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro'
 import Favorite from '../../components/Favorite.astro'
 import Preview from '../../components/Preview.astro'
 import { courses, forCourse, categoryId, types, canPreview, size } from '../../lib/catalog'
-import { url, materialUrl } from '../../lib/paths'
+import { url, downloadUrl, materialUrl } from '../../lib/paths'
 export function getStaticPaths() {
   return courses.map(c => ({ params: { slug: c.slug }, props: { c } }))
 }
@@ -16,6 +16,12 @@ const files = forCourse(c.slug)
   <p>{c.description}</p>
   <p class="muted">{files.length} 份资料 · 最近更新 {c.updatedAt}</p>
   {files.some(m => m.isSample) && <p class="notice">标有 [示例] 的条目共用通用测试文件，课程与年份仅供检索演示。</p>}
+  {files.length > 0 && <div class="batch-bar" aria-label="批量下载操作">
+    <label class="batch-check"><input type="checkbox" id="select-all"/> 全选本课（{files.length} 份）</label>
+    <button type="button" class="primary" id="batch-download" disabled>一键下载所选（0）</button>
+    <button type="button" class="link" id="batch-clear" hidden>清空选择</button>
+    <span id="batch-status" class="muted" aria-live="polite"></span>
+  </div>}
   {types.map(type => {
     const rows = files.filter(m => m.type === type)
     return rows.length > 0 && <section class="group">
@@ -23,14 +29,66 @@ const files = forCourse(c.slug)
       <table>
         <thead><tr>{['资料名称','年份','格式','大小','更新时间','预览','下载'].map(h => <th scope="col">{h}</th>)}</tr></thead>
         <tbody>{rows.map(m => <tr>
-          <td><a href={materialUrl(m.id)}>{m.title}</a></td>
+          <td><span class="file-pick"><input type="checkbox" class="pick-item" data-download={downloadUrl(m.downloadPath)} data-name={m.publicFilename ?? m.title} aria-label={`选择 ${m.title}`}/><a href={materialUrl(m.id)}>{m.title}</a></span></td>
           <td>{m.examYear ?? '—'}</td><td>{m.format.toUpperCase()}</td><td>{size(m.sizeBytes)}</td>
           <td><span class="mobile">更新于 </span>{m.updatedAt}</td>
           <td>{canPreview(m) ? <button class="link" data-preview={url(m.downloadPath)} data-title={m.title} data-format={m.format}>预览</button> : <span class="desktop">—</span>}</td>
-          <td><a href={url(m.downloadPath)} download={m.publicFilename ?? true}>下载</a></td>
+          <td><a href={downloadUrl(m.downloadPath)} download={m.publicFilename ?? true}>下载</a></td>
         </tr>)}</tbody>
       </table>
     </section>
   })}
   <Preview/>
+  <script>
+    const boxes = [...document.querySelectorAll<HTMLInputElement>('.pick-item')]
+    const allBox = document.getElementById('select-all') as HTMLInputElement | null
+    const dlBtn = document.getElementById('batch-download') as HTMLButtonElement | null
+    const clearBtn = document.getElementById('batch-clear') as HTMLButtonElement | null
+    const status = document.getElementById('batch-status')
+    let downloading = false
+
+    function sync() {
+      const checked = boxes.filter(b => b.checked)
+      if (allBox) {
+        allBox.checked = boxes.length > 0 && checked.length === boxes.length
+        allBox.indeterminate = checked.length > 0 && checked.length < boxes.length
+      }
+      if (dlBtn) {
+        dlBtn.textContent = `一键下载所选（${checked.length}）`
+        dlBtn.disabled = downloading || checked.length === 0
+      }
+      if (clearBtn) clearBtn.hidden = checked.length === 0 || downloading
+    }
+
+    for (const b of boxes) b.addEventListener('change', sync)
+    allBox?.addEventListener('change', () => {
+      for (const b of boxes) b.checked = allBox.checked
+      sync()
+    })
+    clearBtn?.addEventListener('click', () => {
+      for (const b of boxes) b.checked = false
+      if (status) status.textContent = ''
+      sync()
+    })
+    dlBtn?.addEventListener('click', async () => {
+      const checked = boxes.filter(b => b.checked)
+      if (!checked.length || downloading) return
+      downloading = true
+      sync()
+      for (let i = 0; i < checked.length; i++) {
+        const href = checked[i].dataset.download
+        if (!href) continue
+        if (status) status.textContent = `正在依次触发下载 ${i + 1}/${checked.length}…（如浏览器询问允许多个文件下载，请点允许）`
+        const frame = document.createElement('iframe')
+        frame.hidden = true
+        frame.src = href
+        document.body.appendChild(frame)
+        setTimeout(() => frame.remove(), 30000)
+        if (i + 1 < checked.length) await new Promise(r => setTimeout(r, 550))
+      }
+      downloading = false
+      if (status) status.textContent = `已触发 ${checked.length} 份资料直接下载。`
+      sync()
+    })
+  </script>
 </Base>
