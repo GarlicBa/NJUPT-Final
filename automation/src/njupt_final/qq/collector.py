@@ -52,8 +52,9 @@ class QQGroupFileCollector:
         self.state_path = self.state / "qq_sync_state.json"
         self.max_depth = max_depth
         self.download_retries = download_retries
+        self.synced_paths = ()
 
-    def _walk(self, group_id):
+    def _walk(self, group_id, folder_filter):
         queue = deque([(None, Path())])
         visited = set()
         while queue:
@@ -74,9 +75,13 @@ class QQGroupFileCollector:
                 or listing.get("isEnd") is False
             ):
                 raise OneBotError("目录清单不完整，请检查协议端分页支持")
-            for file in listing["files"]:
-                yield file, relative / _component(file["file_name"])
+            filtering_root = folder_id is None and folder_filter is not None
+            if not filtering_root:
+                for file in listing["files"]:
+                    yield file, relative / _component(file["file_name"])
             for folder in listing["folders"]:
+                if filtering_root and folder["folder_name"] != folder_filter:
+                    continue
                 fid = folder["folder_id"]
                 if not fid:
                     raise OneBotError("缺少文件夹标识")
@@ -117,8 +122,9 @@ class QQGroupFileCollector:
                     Path(temp.name).unlink(missing_ok=True)
         raise OneBotError("群文件下载失败或大小不符")
 
-    def sync(self, group_id):
+    def sync(self, group_id, folder_filter: str | None = None):
         """Return per-run counts. Use a positive integer group ID from trusted config."""
+        self.synced_paths = ()
         if type(group_id) is not int or group_id <= 0:
             raise ValueError("群标识无效")
         self.state.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -128,7 +134,7 @@ class QQGroupFileCollector:
             seen = set()
             counts = {"downloaded": 0, "skipped": 0, "removed": 0}
             try:
-                for file, relative in self._walk(group_id):
+                for file, relative in self._walk(group_id, folder_filter):
                     if (
                         not file["file_id"]
                         or type(file["file_size"]) is not int
@@ -173,6 +179,12 @@ class QQGroupFileCollector:
                         **current, sha256=digest, local_filename=str(target.relative_to(self.inbox))
                     )
                     counts["downloaded"] += 1
+
+                # Feed only this snapshot to the scanner, even when remote names
+                # collide after sanitization or a file has moved between folders.
+                self.synced_paths = tuple(sorted(records[k]["local_filename"] for k in seen))
+                if folder_filter is not None:
+                    return counts
 
                 # Only a complete walk can establish an absence. This is a tombstone,
                 # never an instruction to delete an inbox file or a public object.

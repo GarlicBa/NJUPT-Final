@@ -3,7 +3,11 @@ name = "njupt-final"
 version = "0.1.0"
 description = "邮你复习本地资料扫描、审批与发布"
 requires-python = ">=3.11"
-dependencies = ["jsonschema>=4.23,<5", "pypdf>=6.1,<8"]
+dependencies = [
+    "jsonschema>=4.23,<5",
+    "pypdf>=6.1,<8",
+    "python-dotenv>=1,<2",
+]
 
 [project.scripts]
 njupt-final = "njupt_final.cli:main"

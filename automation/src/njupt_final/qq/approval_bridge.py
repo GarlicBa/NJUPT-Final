@@ -3,7 +3,9 @@
 import hashlib
 import json
 import logging
+import os
 import re
+import subprocess
 from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
@@ -11,6 +13,7 @@ from typing import Protocol
 
 from ..files import ROOT, atomic_write, encode, locked, now, read_json
 from ..pipeline import batch, publisher
+from .deploy import push_public
 from .onebot_client import OneBotV11Client
 
 logger = logging.getLogger(__name__)
@@ -110,7 +113,15 @@ _COMMAND = re.compile(
 _ACTIVE = {"pending_review", "approved"}
 
 
-def _text(message):
+def security_log(state, event, **fields):
+    entry = {"time": now().isoformat(), "event": event, **fields}
+    flags = os.O_WRONLY | os.O_CREAT | os.O_APPEND | os.O_NOFOLLOW
+    with os.fdopen(os.open(state / "qq_security.jsonl", flags, 0o600), "a") as stream:
+        stream.write(json.dumps(entry) + "\n")
+
+
+def message_text(event):
+    message = event.get("message", event.get("raw_message"))
     if isinstance(message, str):
         return message.strip()
     if isinstance(message, list) and len(message) == 1:
@@ -135,6 +146,9 @@ class QQApprovalBridge:
         changelog=ROOT / "CHANGELOG.md",
         storage_dir=ROOT / "data/storage",
         public_dir=None,
+        web_data_dir=None,
+        repo_root=None,
+        auto_git_push=False,
     ):
         self.state = Path(state_dir).resolve()
         self.admin_qq_id = _qq_id(admin_qq_id)
@@ -146,6 +160,20 @@ class QQApprovalBridge:
         self.changelog = Path(changelog).absolute()
         self.storage = Path(storage_dir).resolve()
         self.public = Path(public_dir).resolve() if public_dir is not None else None
+        self.web_data_dir = Path(web_data_dir).resolve() if web_data_dir is not None else None
+        self.push_root = None
+        if auto_git_push is True:
+            if repo_root is None:
+                raise ValueError("自动推送必须显式指定仓库根目录")
+            root = Path(repo_root).resolve()
+            if (
+                self.public != root / "data/public"
+                or self.web_data_dir != root / "web/src/data"
+                or self.readme != root / "README.md"
+                or self.changelog != root / "CHANGELOG.md"
+            ):
+                raise ValueError("自动推送只允许仓库内的指定公开文件")
+            self.push_root = root
         self.state.mkdir(mode=0o700, parents=True, exist_ok=True)
 
     def _report_path(self, manifest):
@@ -169,7 +197,7 @@ class QQApprovalBridge:
         with locked(self.state):
             return self._send_report(batch.load(self.state, batch_id))
 
-    def _authorize(self, event):
+    def authorize(self, event):
         sender = event.get("user_id")
         if (
             event.get("post_type") != "message"
@@ -182,30 +210,37 @@ class QQApprovalBridge:
             or str(event.get("sender", {}).get("user_id", sender)) != str(sender)
         ):
             # No raw account numbers, message bodies or tokens in the audit trail.
-            audit = {
-                "time": now().isoformat(),
-                "event": "denied",
-                "sender_hash": hashlib.sha256(str(sender).encode()).hexdigest()[:16],
-            }
-            with (self.state / "qq_security.jsonl").open("a", encoding="utf-8") as stream:
-                stream.write(json.dumps(audit) + "\n")
+            security_log(
+                self.state,
+                "denied",
+                sender_hash=hashlib.sha256(str(sender).encode(errors="replace")).hexdigest()[:16],
+            )
             logger.warning("拒绝非管理员或非私聊审批事件")
             raise PermissionError("仅允许管理员大号私聊审批")
+
+    def claim(self, event):
+        """Reserve an authenticated message once across all commands, under the state lock."""
+        self.authorize(event)
+        message_id = event.get("message_id")
+        if type(message_id) not in (int, str) or not str(message_id).strip():
+            raise ValueError("缺少有效消息 ID，拒绝审批")
+        key = hashlib.sha256(f"{self.admin_qq_id}:{message_id}".encode()).hexdigest()
+        receipt = self.state / "qq_receipts" / key
+        if receipt.exists():
+            return False
+        # Claim before mutating state. Delivery retries must never hit a later batch.
+        atomic_write(receipt, encode(now().isoformat()))
+        return True
+
+    def pending(self):
+        return [b for b in batch.batches(self.state) if b["status"] in _ACTIVE]
 
     def handle_event(self, event):
         """Process one verified event, send the result privately and return its text."""
         with locked(self.state):
-            self._authorize(event)
-            message_id = event.get("message_id")
-            if type(message_id) not in (int, str) or not str(message_id).strip():
-                raise ValueError("缺少有效消息 ID，拒绝审批")
-            key = hashlib.sha256(f"{self.admin_qq_id}:{message_id}".encode()).hexdigest()
-            receipt = self.state / "qq_receipts" / key
-            if receipt.exists():
+            if not self.claim(event):
                 return "重复消息，已忽略。"
-            # Claim before mutating state. Delivery retries must never hit a later batch.
-            atomic_write(receipt, encode(now().isoformat()))
-            match = _COMMAND.fullmatch(_text(event.get("message", event.get("raw_message"))))
+            match = _COMMAND.fullmatch(message_text(event))
             if not match or (match["prefix"] and match["suffix"]):
                 return self._reply("无法识别唯一指令，请按清单示例回复。")
             action = _COMMANDS[match["command"]]
@@ -217,7 +252,7 @@ class QQApprovalBridge:
                 if manifest["status"] not in _ACTIVE:
                     return self._reply(f"{bid} 已结束（{manifest['status']}），不会重复执行。")
             else:
-                pending = [b for b in batch.batches(self.state) if b["status"] in _ACTIVE]
+                pending = self.pending()
                 if not pending:
                     return self._reply("当前没有待审批批次，不会重复执行。")
                 if len(pending) > 1:
@@ -266,5 +301,18 @@ class QQApprovalBridge:
             self.readme,
             self.changelog,
             self.storage,
+            web_data_dir=self.web_data_dir,
         )
-        return self._reply(f"{bid} 发布成功，已校验存储与公开索引。")
+        result = f"{bid} 发布成功，已校验存储与公开索引。"
+        if self.web_data_dir is not None:
+            result += "前端数据已同步。"
+        if self.push_root is not None:
+            try:
+                push_public(self.push_root, bid)
+            except (OSError, ValueError, subprocess.SubprocessError):
+                result += "自动推送失败，请检查本地 Git 状态和远端，无需重复审批。"
+            else:
+                result += "已推送至 origin/main，Pages 上线结果请查看 Actions。"
+        elif self.web_data_dir is not None:
+            result += "未启用自动推送。"
+        return self._reply(result)

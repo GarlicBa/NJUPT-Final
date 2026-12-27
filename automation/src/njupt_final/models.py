@@ -39,7 +39,15 @@ def projected(name, data):
     return result
 
 
-def read_public(folder):
+def read_public(folder, *, fallback=None):
+    # A fresh checkout can have only the website snapshot. Never seed a new
+    # index from an incomplete set, or write either tree during a scan.
+    if fallback is not None:
+        if not any((folder / f"{name}.json").exists() for name in NAMES):
+            folder = fallback
+        count = sum((folder / f"{name}.json").exists() for name in NAMES)
+        if count not in (0, len(NAMES)):
+            raise ValueError("公开索引不完整，请核对四份 JSON")
     data = {}
     for name in NAMES:
         path = folder / f"{name}.json"
