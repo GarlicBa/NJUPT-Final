@@ -3,12 +3,13 @@ import Base from '../layouts/Base.astro'
 import News from '../components/News.astro'
 import Search from '../components/Search.astro'
 import { courses, materials, updates, categories, categoryId, forCourse } from '../lib/catalog'
-import { repo, homepage, url, courseUrl } from '../lib/paths'
+import { repo, profile, homepage, url, courseUrl } from '../lib/paths'
 ---
 <Base>
   <h1>邮你复习 · NJUPT Final</h1>
   <p class="intro">南京邮电大学本科生期末复习资料共享平台</p>
-  <p class="credit">由 GarlicBa 创建并持续维护 <span><a href={repo}>GitHub</a> · <a href={homepage}>个人主页</a> · <a href={url('contribute/')}>贡献资料</a></span></p>
+  <p class="credit">由 <a href={profile}>GarlicBa</a> 创建并持续维护 <span><a href={repo}>GitHub</a> · <a href={homepage}>个人主页</a> · <a href={url('contribute/')}>贡献资料</a></span></p>
+  <p class="muted" style="margin: -10px 0 18px">如果资料对你有帮助，欢迎给项目点个 <a href={repo}>Star</a> 或给 <a href={profile}>GarlicBa</a> 点个 Follow；如有课程资料愿意补充开源，欢迎加入资料群 <code>976070578</code>。</p>
   <Search/>
   <div id="directory">
     <p class="stats">收录 {courses.length} 门课程 · {materials.length} 份资料 · 最近更新 {updates[0]?.date}</p>
