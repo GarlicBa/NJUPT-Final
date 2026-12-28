@@ -51,6 +51,7 @@ COURSES = [
     ("mayuan", "马克思主义基本原理", BASIC, "makesizhuyijibenyuanli", "mkszyjbyl", "马原"),
     ("pe", "体育", BASIC, "tiyu", "ty", "体育 体测"),
     ("c-programming", "C 语言程序设计", CS, "cyuyanchengxusheji", "cyycxsj", "C语言 C程序设计"),
+    ("java-programming", "Java 程序设计", CS, "javachengxusheji", "javacxsj", "Java Java程序设计 Java课程组"),
     ("data-structures", "数据结构", CS, "shujujiegou", "sjjg", "数构"),
     ("algorithms", "算法分析与设计", CS, "suanfafenxiyusheji", "sffxysj", "算法 算法设计 算法分析"),
     (
@@ -131,7 +132,7 @@ COURSES = [
         EE,
         "xiandaijiaohuanyuanli",
         "xdjhyl",
-        "交换机 交换原理 现代交换",
+        "交换机 交换原理 现代交换 交换技术与通信网 交换技术",
     ),
     (
         "microcomputer",
