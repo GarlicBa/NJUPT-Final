@@ -80,7 +80,7 @@ def test_catalog_schema_and_unambiguous_aliases():
     rows = projected("courses", [dict(c, updatedAt="2026-01-01") for c in courses.values()])
     assert Counter(c["category"] for c in rows) == {
         "公共基础课": 11,
-        "计算机类": 9,
+        "计算机类": 10,
         "通信与电子类": 13,
         "其他专业课": 5,
     }

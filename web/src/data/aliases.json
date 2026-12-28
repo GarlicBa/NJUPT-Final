@@ -183,7 +183,9 @@
     "aliases": [
       "交换机",
       "交换原理",
-      "现代交换"
+      "现代交换",
+      "交换技术与通信网",
+      "交换技术"
     ],
     "pinyin": "xiandaijiaohuanyuanli",
     "initials": "xdjhyl"
@@ -322,5 +324,25 @@
     ],
     "pinyin": "makesizhuyijibenyuanli",
     "initials": "mkszyjbyl"
+  },
+  "java-programming": {
+    "courseSlug": "java-programming",
+    "canonicalName": "Java 程序设计",
+    "aliases": [
+      "Java",
+      "Java程序设计",
+      "Java课程组"
+    ],
+    "pinyin": "javachengxusheji",
+    "initials": "javacxsj"
+  },
+  "operating-systems": {
+    "courseSlug": "operating-systems",
+    "canonicalName": "操作系统",
+    "aliases": [
+      "OS"
+    ],
+    "pinyin": "caozuoxitong",
+    "initials": "czxt"
   }
 }

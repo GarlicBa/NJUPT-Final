@@ -10682,5 +10682,252 @@
     "reviewStatus": "approved",
     "publishStatus": "published",
     "isSample": false
+  },
+  {
+    "id": "mat-5ee71c51c05523095ace6495",
+    "title": "电工电子实验 复习重点",
+    "publicFilename": "mat-5ee71c51c05523095ace6495.pdf",
+    "courses": [
+      "ee-lab"
+    ],
+    "courseAliases": [
+      "电工电子实验1",
+      "电工电子实验二",
+      "电工电子B",
+      "电工电子"
+    ],
+    "type": "复习重点",
+    "examYear": null,
+    "keywords": [
+      "电工电子实验",
+      "复习重点"
+    ],
+    "summary": "电工电子实验的复习重点。",
+    "format": "pdf",
+    "sizeBytes": 426768,
+    "sha256": "96cec7131263db8b0b004b696edfb00c7e16c8c313d66dd9145c05674fd72b12",
+    "storageKey": "materials/ee-lab/96cec7131263db8b0b004b696edfb00c7e16c8c313d66dd9145c05674fd72b12.pdf",
+    "downloadPath": "https://hf-mirror.com/datasets/ZhijianShu/njupt-final-materials/resolve/main/materials/ee-lab/96cec7131263db8b0b004b696edfb00c7e16c8c313d66dd9145c05674fd72b12.pdf",
+    "previewable": true,
+    "version": 1,
+    "versions": [],
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "source": "管理员审核收录",
+    "licenseStatus": "contributor-authorized",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": false
+  },
+  {
+    "id": "mat-ef80407fde0ff489e0937a30",
+    "title": "现代交换原理 其他资料",
+    "publicFilename": "mat-ef80407fde0ff489e0937a30.pdf",
+    "courses": [
+      "switching-principles"
+    ],
+    "courseAliases": [
+      "交换机",
+      "交换原理",
+      "现代交换",
+      "交换技术与通信网",
+      "交换技术"
+    ],
+    "type": "其他资料",
+    "examYear": null,
+    "keywords": [
+      "现代交换原理",
+      "其他资料"
+    ],
+    "summary": "现代交换原理的其他资料。",
+    "format": "pdf",
+    "sizeBytes": 1485748,
+    "sha256": "1c4b3653154b8617563d7629ee9e1b9ba36d518fd9c6c11fd5060526214ea75e",
+    "storageKey": "materials/switching-principles/1c4b3653154b8617563d7629ee9e1b9ba36d518fd9c6c11fd5060526214ea75e.pdf",
+    "downloadPath": "https://hf-mirror.com/datasets/ZhijianShu/njupt-final-materials/resolve/main/materials/switching-principles/1c4b3653154b8617563d7629ee9e1b9ba36d518fd9c6c11fd5060526214ea75e.pdf",
+    "previewable": true,
+    "version": 1,
+    "versions": [],
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "source": "管理员审核收录",
+    "licenseStatus": "contributor-authorized",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": false
+  },
+  {
+    "id": "mat-b2bc1d624e4660802bf4a118",
+    "title": "通信原理 其他资料",
+    "publicFilename": "mat-b2bc1d624e4660802bf4a118.pdf",
+    "courses": [
+      "communications"
+    ],
+    "courseAliases": [
+      "通原"
+    ],
+    "type": "其他资料",
+    "examYear": null,
+    "keywords": [
+      "通信原理",
+      "其他资料"
+    ],
+    "summary": "通信原理的其他资料。",
+    "format": "pdf",
+    "sizeBytes": 1342741,
+    "sha256": "9ee55dfe8c6520455d3736fc3604eee1ab99376a24398189a4061747c0511ec5",
+    "storageKey": "materials/communications/9ee55dfe8c6520455d3736fc3604eee1ab99376a24398189a4061747c0511ec5.pdf",
+    "downloadPath": "https://hf-mirror.com/datasets/ZhijianShu/njupt-final-materials/resolve/main/materials/communications/9ee55dfe8c6520455d3736fc3604eee1ab99376a24398189a4061747c0511ec5.pdf",
+    "previewable": true,
+    "version": 1,
+    "versions": [],
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "source": "管理员审核收录",
+    "licenseStatus": "contributor-authorized",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": false
+  },
+  {
+    "id": "mat-cf9eee2503ac7c02efc4fafc",
+    "title": "通信电子线路 其他资料",
+    "publicFilename": "mat-cf9eee2503ac7c02efc4fafc.pdf",
+    "courses": [
+      "comm-electronics"
+    ],
+    "courseAliases": [
+      "通电",
+      "高频电子线路",
+      "高频"
+    ],
+    "type": "其他资料",
+    "examYear": null,
+    "keywords": [
+      "通信电子线路",
+      "其他资料"
+    ],
+    "summary": "通信电子线路的其他资料。",
+    "format": "pdf",
+    "sizeBytes": 1179237,
+    "sha256": "d7ea6d28b11af209bb78438c4c0cf4de92c49268155589ead610027e1805e4fc",
+    "storageKey": "materials/comm-electronics/d7ea6d28b11af209bb78438c4c0cf4de92c49268155589ead610027e1805e4fc.pdf",
+    "downloadPath": "https://hf-mirror.com/datasets/ZhijianShu/njupt-final-materials/resolve/main/materials/comm-electronics/d7ea6d28b11af209bb78438c4c0cf4de92c49268155589ead610027e1805e4fc.pdf",
+    "previewable": true,
+    "version": 1,
+    "versions": [],
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "source": "管理员审核收录",
+    "licenseStatus": "contributor-authorized",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": false
+  },
+  {
+    "id": "mat-88189801f867846011a46ff1",
+    "title": "电磁场与电磁波 历年公开试卷",
+    "publicFilename": "mat-88189801f867846011a46ff1.pdf",
+    "courses": [
+      "electromagnetics"
+    ],
+    "courseAliases": [
+      "电磁场",
+      "电磁波"
+    ],
+    "type": "历年公开试卷",
+    "examYear": null,
+    "keywords": [
+      "电磁场与电磁波",
+      "历年公开试卷",
+      "电磁场"
+    ],
+    "summary": "电磁场与电磁波的历年公开试卷，涉及电磁场。",
+    "format": "pdf",
+    "sizeBytes": 1010776,
+    "sha256": "ae3c98dad1dcdb5cdb293edfd59f2c5583cee34f40debf92fb87caaa96b1b8ae",
+    "storageKey": "materials/electromagnetics/ae3c98dad1dcdb5cdb293edfd59f2c5583cee34f40debf92fb87caaa96b1b8ae.pdf",
+    "downloadPath": "https://hf-mirror.com/datasets/ZhijianShu/njupt-final-materials/resolve/main/materials/electromagnetics/ae3c98dad1dcdb5cdb293edfd59f2c5583cee34f40debf92fb87caaa96b1b8ae.pdf",
+    "previewable": true,
+    "version": 1,
+    "versions": [],
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "source": "管理员审核收录",
+    "licenseStatus": "contributor-authorized",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": false
+  },
+  {
+    "id": "mat-aa15f95a4ad6b002edaf4efb",
+    "title": "Java 程序设计 2025 年 复习重点",
+    "publicFilename": "mat-aa15f95a4ad6b002edaf4efb.pptx",
+    "courses": [
+      "java-programming"
+    ],
+    "courseAliases": [
+      "Java",
+      "Java程序设计",
+      "Java课程组"
+    ],
+    "type": "复习重点",
+    "examYear": 2025,
+    "keywords": [
+      "Java 程序设计",
+      "复习重点",
+      "排序",
+      "2025"
+    ],
+    "summary": "Java 程序设计的复习重点，涉及排序。",
+    "format": "pptx",
+    "sizeBytes": 56912,
+    "sha256": "1c7fb1b488e6fb421f3de3462f2c1de4672894528cec209ac8c764c3b0580618",
+    "storageKey": "materials/java-programming/1c7fb1b488e6fb421f3de3462f2c1de4672894528cec209ac8c764c3b0580618.pptx",
+    "downloadPath": "https://hf-mirror.com/datasets/ZhijianShu/njupt-final-materials/resolve/main/materials/java-programming/1c7fb1b488e6fb421f3de3462f2c1de4672894528cec209ac8c764c3b0580618.pptx",
+    "previewable": false,
+    "version": 1,
+    "versions": [],
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "source": "管理员审核收录",
+    "licenseStatus": "contributor-authorized",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": false
+  },
+  {
+    "id": "mat-4e5b97aca1cb62018af19bbe",
+    "title": "操作系统 复习重点",
+    "publicFilename": "mat-4e5b97aca1cb62018af19bbe.pdf",
+    "courses": [
+      "operating-systems"
+    ],
+    "courseAliases": [
+      "OS"
+    ],
+    "type": "复习重点",
+    "examYear": null,
+    "keywords": [
+      "操作系统",
+      "复习重点",
+      "死锁"
+    ],
+    "summary": "操作系统的复习重点，涉及死锁。",
+    "format": "pdf",
+    "sizeBytes": 3822959,
+    "sha256": "f0e82776635d0fb0e59fddb476f5554e47eb9759c8273da221a4c1679a39bdf6",
+    "storageKey": "materials/operating-systems/f0e82776635d0fb0e59fddb476f5554e47eb9759c8273da221a4c1679a39bdf6.pdf",
+    "downloadPath": "https://hf-mirror.com/datasets/ZhijianShu/njupt-final-materials/resolve/main/materials/operating-systems/f0e82776635d0fb0e59fddb476f5554e47eb9759c8273da221a4c1679a39bdf6.pdf",
+    "previewable": true,
+    "version": 1,
+    "versions": [],
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "source": "管理员审核收录",
+    "licenseStatus": "contributor-authorized",
+    "reviewStatus": "approved",
+    "publishStatus": "published",
+    "isSample": false
   }
 ]

@@ -1,5 +1,29 @@
 [
   {
+    "id": "batch-20261228-163518-539df011",
+    "date": "2026-12-28",
+    "summary": "更新 7 门课程的 7 份资料。",
+    "courseSlugs": [
+      "ee-lab",
+      "switching-principles",
+      "communications",
+      "comm-electronics",
+      "electromagnetics",
+      "java-programming",
+      "operating-systems"
+    ],
+    "materialIds": [
+      "mat-5ee71c51c05523095ace6495",
+      "mat-ef80407fde0ff489e0937a30",
+      "mat-b2bc1d624e4660802bf4a118",
+      "mat-cf9eee2503ac7c02efc4fafc",
+      "mat-88189801f867846011a46ff1",
+      "mat-aa15f95a4ad6b002edaf4efb",
+      "mat-4e5b97aca1cb62018af19bbe"
+    ],
+    "isSample": false
+  },
+  {
     "id": "batch-20261227-141245-aaaf432e",
     "date": "2026-12-27",
     "summary": "更新 29 门课程的 305 份资料。",

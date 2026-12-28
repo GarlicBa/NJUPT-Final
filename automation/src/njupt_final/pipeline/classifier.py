@@ -187,6 +187,7 @@ TERMS = {
     "mayuan": ("辩证唯物主义", "剩余价值理论", "唯物辩证法"),
     "pe": ("体质健康测试", "坐位体前屈"),
     "c-programming": ("指针变量", "结构体变量", "scanf", "printf"),
+    "java-programming": ("面向对象", "JVM", "继承", "多态", "异常处理", "Java"),
     "data-structures": ("二叉树", "单链表", "线性表", "顺序表"),
     "algorithms": ("动态规划", "贪心算法", "分治法", "回溯法"),
     "computer-systems": ("机器级表示", "异常控制流", "存储器层次结构", "bomb lab"),

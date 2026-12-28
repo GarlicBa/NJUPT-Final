@@ -120,7 +120,7 @@
     "pinyin": "tongxinyuanli",
     "initials": "txyl",
     "description": "主要内容包括数字调制、码间串扰、误码率。",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-28"
   },
   {
     "slug": "signals-and-systems",
@@ -229,12 +229,14 @@
     "aliases": [
       "交换机",
       "交换原理",
-      "现代交换"
+      "现代交换",
+      "交换技术与通信网",
+      "交换技术"
     ],
     "pinyin": "xiandaijiaohuanyuanli",
     "initials": "xdjhyl",
     "description": "主要内容包括程控交换、时分交换、交换网络。",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-28"
   },
   {
     "slug": "pe",
@@ -369,7 +371,7 @@
     "pinyin": "diangongdianzishiyan",
     "initials": "dgdzsy",
     "description": "主要内容包括电工实验、电子实验、电工实习。",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-28"
   },
   {
     "slug": "electromagnetics",
@@ -382,7 +384,7 @@
     "pinyin": "diancichangyudiancibo",
     "initials": "dccydcb",
     "description": "主要内容包括麦克斯韦方程、坡印廷矢量、均匀平面波。",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-28"
   },
   {
     "slug": "comm-electronics",
@@ -396,7 +398,7 @@
     "pinyin": "tongxindianzixianlu",
     "initials": "txdzxl",
     "description": "主要内容包括高频功率放大器、谐振功率放大器、混频器。",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-28"
   },
   {
     "slug": "mayuan",
@@ -409,5 +411,31 @@
     "initials": "mkszyjbyl",
     "description": "主要内容包括辩证唯物主义、剩余价值理论、唯物辩证法。",
     "updatedAt": "2026-12-27"
+  },
+  {
+    "slug": "java-programming",
+    "name": "Java 程序设计",
+    "category": "计算机类",
+    "aliases": [
+      "Java",
+      "Java程序设计",
+      "Java课程组"
+    ],
+    "pinyin": "javachengxusheji",
+    "initials": "javacxsj",
+    "description": "主要内容包括面向对象、JVM、继承。",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "slug": "operating-systems",
+    "name": "操作系统",
+    "category": "计算机类",
+    "aliases": [
+      "OS"
+    ],
+    "pinyin": "caozuoxitong",
+    "initials": "czxt",
+    "description": "主要内容包括进程调度、死锁、页面置换。",
+    "updatedAt": "2026-12-28"
   }
 ]
